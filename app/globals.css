@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f7f1ec; /* page background */
+  --bg-alt: #ecdccc; /* section bands, secondary panels ("Sand") */
+  --surface: #fdfaf7; /* cards, form fields */
+  --ink: #341a28; /* primary text, headings */
+  --ink-soft: #7a5568; /* secondary/muted text */
+  /* "Clay" accent: darkened from the spec's #a86c5c to #86564a. The
+     original value contrasts at ~4.1:1 on --surface and ~3.8:1 on --bg-alt,
+     both under the 4.5:1 AA floor for normal text — and --accent carries
+     text (links, nav, CTA labels), so it must clear that bar everywhere it
+     appears. This shade holds >=4.5:1 against --bg, --bg-alt and --surface
+     while staying in the same Clay hue. */
+  --accent: #86564a;
+  --accent-soft: #d4a5a5; /* secondary accent, tags, highlights ("Dusty Rose") — decorative use only (borders, tag fills), never sole carrier of text */
+
+  /* Conventional, non-brand status colors — never accent/accent-soft. */
+  --status-error: #b3261e;
+  --status-warning: #8a5a00;
+  --status-success: #2e6b3e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #23101a;
+    --bg-alt: #331828;
+    --surface: #2c1421;
+    --ink: #f4e6ea;
+    --ink-soft: #c9a1af;
+    --accent: #e6b39f;
+    --accent-soft: #d4a5a5;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #23101a;
+  --bg-alt: #331828;
+  --surface: #2c1421;
+  --ink: #f4e6ea;
+  --ink-soft: #c9a1af;
+  --accent: #e6b39f;
+  --accent-soft: #d4a5a5;
+}
+
+* {
+  border-color: var(--accent-soft);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* Visible focus states everywhere — never suppressed. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.prose-body p + p {
+  margin-top: 1rem;
+}
