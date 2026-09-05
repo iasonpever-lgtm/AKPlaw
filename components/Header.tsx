@@ -86,7 +86,9 @@ export default function Header({
       <a href="#main-content" className="skip-link">
         {locale === "en" ? "Skip to content" : "Μετάβαση στο περιεχόμενο"}
       </a>
-      <div className="mx-auto flex max-w-content items-center justify-between gap-4 px-4 py-2 sm:px-6">
+      {/* Full-bleed header bar (not capped at max-w-content) so the 9-item
+          nav has the whole viewport width to fit into. */}
+      <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-2 sm:px-6">
         <Logo homeHref={homeHref} />
 
         <nav aria-label={locale === "en" ? "Primary" : "Κύρια πλοήγηση"} className="hidden min-w-0 flex-1 lg:block">
@@ -94,7 +96,7 @@ export default function Header({
             {nav.map((item, i) => (
               <li
                 key={item.href}
-                className="relative"
+                className="relative shrink-0"
                 onMouseEnter={() => item.children && openMenu(i)}
                 onMouseLeave={() => item.children && scheduleClose()}
               >
@@ -139,7 +141,7 @@ export default function Header({
                 )}
               </li>
             ))}
-            <li className="pl-2">
+            <li className="shrink-0 pl-2">
               <LocaleSwitch locale={locale} elHref={elHref} enHref={enHref} />
             </li>
           </ul>

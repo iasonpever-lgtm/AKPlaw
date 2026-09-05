@@ -29,10 +29,16 @@ export function useFitNav<T extends HTMLElement>() {
   const fit = useCallback(() => {
     const el = ref.current;
     if (!el) return;
-    // Measure at full size first so scrollWidth reflects the natural content.
+    // Measure at full size first so the children report their natural widths.
     el.style.setProperty("--nav-scale", "1");
     const available = el.clientWidth;
-    const needed = el.scrollWidth;
+    // A flex row with overflow:visible does not grow scrollWidth past
+    // clientWidth, so sum the children (shrink-0, so each is its natural
+    // width) plus the gaps to get the true content width.
+    const kids = Array.from(el.children) as HTMLElement[];
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    let needed = gap * Math.max(0, kids.length - 1);
+    for (const k of kids) needed += k.getBoundingClientRect().width;
     if (needed > available && available > 0) {
       const scale = Math.max(0.6, Math.min(1, (available / needed) * 0.97));
       el.style.setProperty("--nav-scale", String(scale));
