@@ -1,14 +1,21 @@
 import type { Pillar } from "../types";
-import { familyCivil } from "./family-civil";
+import { familyInheritance } from "./family-inheritance";
 import { realEstate } from "./real-estate";
+import { goldenVisa } from "./golden-visa";
 import { corporateCommercial } from "./corporate-commercial";
+import { immigration } from "./immigration";
 
-// The three "standard" pillars rendered by the dynamic [pillar]/[subpage]
-// route templates (Greek) and en/[pillar]/[subpage] templates (English).
-// Immigration and Mediation are handled by their own hand-written routes
-// (bilingual toggle / distinct voice, respectively) but still consult this
-// same data shape.
-export const pillars: Pillar[] = [familyCivil, realEstate, corporateCommercial];
+// The five practice groups rendered by the dynamic [pillar] / [pillar]/[subpage]
+// route templates (Greek) and en/[pillar] / en/[pillar]/[subpage] (English),
+// in the reviewed nav order. Mediation is handled by its own hand-written
+// routes (distinct, non-advocacy voice) and is not in this array.
+export const pillars: Pillar[] = [
+  familyInheritance,
+  realEstate,
+  goldenVisa,
+  corporateCommercial,
+  immigration,
+];
 
 export function getPillar(slug: string): Pillar | undefined {
   return pillars.find((p) => p.slug === slug);
@@ -32,4 +39,4 @@ export function getSubPageByEnSlug(pillarSlugEn: string, subSlugEn: string) {
   return { pillar, subPage };
 }
 
-export { familyCivil, realEstate, corporateCommercial };
+export { familyInheritance, realEstate, goldenVisa, corporateCommercial, immigration };

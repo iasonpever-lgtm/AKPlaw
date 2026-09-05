@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function AboutPageEn() {
   return (
     <Container className="py-14 sm:py-20">
-      <PageHeader eyebrow="About" title="Anna Kouroupaki-Peveretou" lead="Athens Lawyer · Certified Mediator" />
+      <PageHeader eyebrow="About Me" title="My approach" lead="Athens Lawyer · Accredited Mediator" />
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
         <div className="aspect-[3/4] w-full rounded-card bg-bg-alt" aria-hidden="true" />
@@ -21,9 +21,9 @@ export default function AboutPageEn() {
           <section>
             <h2 className="text-xl font-bold text-ink">Titles &amp; Standing</h2>
             <ul className="mt-3 space-y-2 text-sm text-ink">
-              <li>Lawyer, member of the Athens Bar Association — Reg. No. [insert registration number]</li>
-              <li>Certified Mediator, under Law 4640/2019</li>
-              <li>Law Degree — [insert university]</li>
+              <li>Lawyer, member of the Athens Bar Association</li>
+              <li>Accredited Mediator of the Ministry of Justice, under Law 4640/2019</li>
+              <li>Graduate of the Law School of the National and Kapodistrian University of Athens</li>
               <li>[Postgraduate qualification, if applicable]</li>
             </ul>
           </section>
@@ -38,7 +38,7 @@ export default function AboutPageEn() {
             <div className="mt-3 space-y-4 text-sm text-ink-soft">
               <p>
                 The first contact is usually an initial meeting — in person or remote, depending on your
-                preference — where we discuss your matter, explain the process that the specific case will
+                preference — where we discuss your matter, I explain the process that the specific case will
                 follow, and what you need to know for the next steps.
               </p>
               <p>
@@ -47,8 +47,8 @@ export default function AboutPageEn() {
                 just at the end of it.
               </p>
               <p>
-                In our capacity as a mediator, when a matter is suited to mediation rather than the court route,
-                we will discuss it as an alternative option — always with you deciding which route to take.
+                As an accredited mediator, when a matter is suited to mediation rather than the court route, we
+                will discuss it as an alternative option — always with you deciding which route to take.
               </p>
             </div>
           </section>

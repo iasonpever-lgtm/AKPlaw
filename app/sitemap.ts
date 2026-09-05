@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { pillars } from "@/content/practice-areas";
 import { mediationSubPages } from "@/content/mediation";
-import { immigrationEl, immigrationEn } from "@/content/immigration";
 import { insightPosts } from "@/content/insights";
 
 const BASE = "https://www.akplaw.gr";
@@ -23,13 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const mediationRoutes = mediationSubPages.map((sub) => `/diamesolavisi/${sub.slug}`);
   const mediationRoutesEn = mediationSubPages.map((sub) => `/en/mediation/${sub.slugEn}`);
 
-  const immigrationRoutes = [
-    `/${immigrationEl.slug}`,
-    ...immigrationEl.subPages.map((sub) => `/${immigrationEl.slug}/${sub.slug}`),
-    `/en/${immigrationEn.slug}`,
-    ...immigrationEn.subPages.map((sub) => `/en/${immigrationEn.slug}/${sub.slug}`),
-  ];
-
   const insightRoutes = insightPosts.map((post) => `/nomika-nea/${post.slug}`);
   const insightRoutesEn = insightPosts.map((post) => `/en/insights/${post.slugEn}`);
 
@@ -40,7 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pillarRoutesEn,
     ...mediationRoutes,
     ...mediationRoutesEn,
-    ...immigrationRoutes,
     ...insightRoutes,
     ...insightRoutesEn,
   ];

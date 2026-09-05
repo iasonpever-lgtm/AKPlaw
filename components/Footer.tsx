@@ -7,15 +7,18 @@ type FooterProps = {
   insightsHref?: string;
 };
 
+// Two columns: Address + Contact. The bar-registration column was removed
+// per the 2026-09 review round — the lawyer flagged listing a registration
+// number against Greek Lawyers' Code Art. 40 advertising restrictions, so it
+// is dropped, not relocated.
 const COPY = {
   el: {
-    barTitle: "Στοιχεία Εγγραφής",
-    bar: "Δικηγόρος, μέλος Δικηγορικού Συλλόγου Αθηνών — Α.Μ. [τοποθετήστε αριθμό μητρώου]",
-    addressTitle: "Έδρα",
+    addressTitle: "Διεύθυνση",
     address: ["[Οδός & Αριθμός], [Τ.Κ.] Αθήνα", "Ελλάδα"],
     contactTitle: "Επικοινωνία",
     email: "info@akplaw.gr",
     phone: "+30 21X XXX XXXX",
+    hours: "[Ώρες επικοινωνίας: Δευτέρα–Παρασκευή, 09:00–17:00]",
     privacy: "Πολιτική Απορρήτου & GDPR",
     disclaimerTitle: "Ενημέρωση",
     disclaimer:
@@ -23,13 +26,12 @@ const COPY = {
     rights: (year: number) => `© ${year} — Με επιφύλαξη παντός δικαιώματος.`,
   },
   en: {
-    barTitle: "Bar Registration",
-    bar: "Advocate, member of the Athens Bar Association — Reg. No. [insert registration number]",
-    addressTitle: "Office",
+    addressTitle: "Address",
     address: ["[Street & Number], [Postal Code] Athens", "Greece"],
     contactTitle: "Contact",
     email: "info@akplaw.gr",
     phone: "+30 21X XXX XXXX",
+    hours: "[Contact hours: Monday–Friday, 09:00–17:00]",
     privacy: "Privacy Policy & GDPR",
     disclaimerTitle: "Disclaimer",
     disclaimer:
@@ -45,16 +47,12 @@ export default function Footer({ locale = "el", privacyHref = "/apporrito", home
   return (
     <footer className="border-t border-accent-soft/60 bg-bg-alt">
       <div className="mx-auto max-w-content px-4 py-10 sm:px-6">
-        <div className="grid gap-8 sm:grid-cols-3">
-          <div>
-            <h2 className="text-sm font-bold uppercase tracking-wide text-ink-soft">{t.barTitle}</h2>
-            <p className="mt-2 text-sm text-ink">{t.bar}</p>
-          </div>
+        <div className="grid gap-8 sm:grid-cols-2">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wide text-ink-soft">{t.addressTitle}</h2>
             <address className="mt-2 not-italic text-sm text-ink">
               {t.address.map((line) => (
-                <span key={line} className="block">
+                <span key={line} className="placeholder-flag block w-fit">
                   {line}
                 </span>
               ))}
@@ -62,15 +60,15 @@ export default function Footer({ locale = "el", privacyHref = "/apporrito", home
           </div>
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wide text-ink-soft">{t.contactTitle}</h2>
-            <p className="mt-2 text-sm text-ink">
-              <a href={`mailto:${t.email}`} className="text-accent hover:underline">
+            <div className="mt-2 space-y-1 text-sm text-ink">
+              <a href={`mailto:${t.email}`} className="block text-accent hover:underline">
                 {t.email}
               </a>
-              <br />
-              <a href={`tel:${t.phone.replace(/\s/g, "")}`} className="text-accent hover:underline">
+              <a href={`tel:${t.phone.replace(/\s/g, "")}`} className="placeholder-flag block w-fit text-accent hover:underline">
                 {t.phone}
               </a>
-            </p>
+              <span className="placeholder-flag block w-fit">{t.hours}</span>
+            </div>
           </div>
         </div>
 

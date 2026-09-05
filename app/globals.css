@@ -2,47 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Single dark palette — the live site ships one theme, no light/dark toggle
+  (client decision, 2026-09 review round). The former light-mode tokens and
+  the prefers-color-scheme / [data-theme] override blocks were removed with
+  the ThemeToggle/ThemeScript components. The "Desert Rose" light values stay
+  valid for print/Word deliverables elsewhere in this project — that is a
+  separate concern from this codebase.
+
+  Contrast: --ink (#f4e6ea) on --bg (#23101a) and on --surface (#2c1421)
+  clears WCAG AA for body text; --accent (#e6b39f) carries link/nav/CTA text
+  and clears AA on --bg, --bg-alt and --surface. --accent-soft (#d4a5a5) is
+  decorative only (borders, tag fills) — never the sole carrier of text.
+*/
 :root {
-  --bg: #f7f1ec; /* page background */
-  --bg-alt: #ecdccc; /* section bands, secondary panels ("Sand") */
-  --surface: #fdfaf7; /* cards, form fields */
-  --ink: #341a28; /* primary text, headings */
-  --ink-soft: #7a5568; /* secondary/muted text */
-  /* "Clay" accent: darkened from the spec's #a86c5c to #86564a. The
-     original value contrasts at ~4.1:1 on --surface and ~3.8:1 on --bg-alt,
-     both under the 4.5:1 AA floor for normal text — and --accent carries
-     text (links, nav, CTA labels), so it must clear that bar everywhere it
-     appears. This shade holds >=4.5:1 against --bg, --bg-alt and --surface
-     while staying in the same Clay hue. */
-  --accent: #86564a;
-  --accent-soft: #d4a5a5; /* secondary accent, tags, highlights ("Dusty Rose") — decorative use only (borders, tag fills), never sole carrier of text */
+  color-scheme: dark;
+  --bg: #23101a; /* page background */
+  --bg-alt: #331828; /* section bands, secondary panels */
+  --surface: #2c1421; /* cards, form fields */
+  --ink: #f4e6ea; /* primary text, headings */
+  --ink-soft: #c9a1af; /* secondary/muted text */
+  --accent: #e6b39f; /* links, CTAs, active states */
+  --accent-soft: #d4a5a5; /* borders, tag fills — decorative only, never sole carrier of text */
+
+  /* Default for the header nav auto-fit (see lib/useFitNav.ts). The hook
+     overrides this on the nav <ul> itself; this is the inert fallback. */
+  --nav-scale: 1;
 
   /* Conventional, non-brand status colors — never accent/accent-soft. */
   --status-error: #b3261e;
   --status-warning: #8a5a00;
   --status-success: #2e6b3e;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #23101a;
-    --bg-alt: #331828;
-    --surface: #2c1421;
-    --ink: #f4e6ea;
-    --ink-soft: #c9a1af;
-    --accent: #e6b39f;
-    --accent-soft: #d4a5a5;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #23101a;
-  --bg-alt: #331828;
-  --surface: #2c1421;
-  --ink: #f4e6ea;
-  --ink-soft: #c9a1af;
-  --accent: #e6b39f;
-  --accent-soft: #d4a5a5;
 }
 
 * {
@@ -93,4 +83,33 @@ select:focus-visible,
 
 .prose-body p + p {
   margin-top: 1rem;
+}
+
+/* Header nav auto-fit: every top-level link + caret sizes through
+   --nav-scale (set on the <ul> by lib/useFitNav.ts). Base values are the
+   ones validated on the reviewed mirrors. */
+.nav-link {
+  display: block;
+  white-space: nowrap;
+  font-weight: 600;
+  border-radius: 6px;
+  font-size: calc(0.96rem * var(--nav-scale));
+  padding: calc(10px * var(--nav-scale)) calc(12px * var(--nav-scale));
+}
+.nav-caret {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  font-size: calc(0.7rem * var(--nav-scale));
+  padding: calc(10px * var(--nav-scale)) calc(6px * var(--nav-scale));
+}
+.nav-gap {
+  gap: calc(2px * var(--nav-scale));
+}
+
+/* Bracketed, to-be-finalised content (address, phone, hours). Subtle dashed
+   underline so an editor can spot every unresolved placeholder at a glance. */
+.placeholder-flag {
+  border-bottom: 1px dashed var(--accent-soft);
+  color: var(--ink-soft);
 }

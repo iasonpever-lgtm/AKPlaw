@@ -1,6 +1,5 @@
 import { pillars } from "@/content/practice-areas";
 import { mediationSubPages } from "@/content/mediation";
-import { immigrationEl, immigrationEn } from "@/content/immigration";
 import { insightPosts } from "@/content/insights";
 
 // Builds the full Greek<->English path map once at module load, from the
@@ -40,12 +39,6 @@ for (const sub of mediationSubPages) {
   if (!sub.slugEn) continue;
   addPair(`/diamesolavisi/${sub.slug}`, `/en/mediation/${sub.slugEn}`);
 }
-
-immigrationEl.subPages.forEach((sub, i) => {
-  const enSub = immigrationEn.subPages[i];
-  if (!enSub) return;
-  addPair(`/${immigrationEl.slug}/${sub.slug}`, `/en/${immigrationEn.slug}/${enSub.slug}`);
-});
 
 for (const post of insightPosts) {
   if (!post.slugEn) continue;

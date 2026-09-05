@@ -5,7 +5,7 @@ import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Book an initial consultation — contact details, office address and opening hours.",
+  description: "Book an appointment for an initial meeting — contact details, office address and opening hours.",
 };
 
 export default function ContactPageEn() {
@@ -13,8 +13,8 @@ export default function ContactPageEn() {
     <Container className="py-14 sm:py-20">
       <PageHeader
         eyebrow="Contact"
-        title="Book a Consultation"
-        lead="Fill in the form or reach out directly — we'll get back to you as soon as possible."
+        title="Book an Appointment"
+        lead="Fill in the form or reach out directly — I'll get back to you as soon as possible."
       />
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr]">

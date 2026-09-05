@@ -10,8 +10,8 @@
 // pattern as ServiceItem.nameEn). `localizePillar`/`localizeSubPage` below
 // flatten that into a single-language view so page templates never branch
 // on locale themselves — they just render whichever object they're handed.
-// (Immigration is the one exception: it predates this pattern and keeps
-// fully separate el/en Pillar objects in content/immigration/.)
+// (Mediation keeps its own separate model in content/mediation.ts because it
+// needs a distinct, non-advocacy voice rather than tagged service lists.)
 
 export type Locale = "el" | "en";
 

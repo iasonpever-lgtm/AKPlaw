@@ -16,18 +16,18 @@ export default function LocaleSwitch({
   enHref: string;
 }) {
   return (
-    <div className="flex items-center overflow-hidden rounded-full border border-accent-soft text-xs font-semibold">
+    <div className="flex items-center overflow-hidden rounded-full border border-accent-soft text-[0.82rem] font-semibold">
       <Link
         href={elHref}
         aria-current={locale === "el" ? "page" : undefined}
-        className={`px-2.5 py-1.5 ${locale === "el" ? "bg-accent text-surface" : "text-ink hover:bg-bg-alt"}`}
+        className={`px-3 py-2 ${locale === "el" ? "bg-accent text-surface" : "text-ink hover:bg-bg-alt"}`}
       >
         ΕΛ
       </Link>
       <Link
         href={enHref}
         aria-current={locale === "en" ? "page" : undefined}
-        className={`px-2.5 py-1.5 ${locale === "en" ? "bg-accent text-surface" : "text-ink hover:bg-bg-alt"}`}
+        className={`px-3 py-2 ${locale === "en" ? "bg-accent text-surface" : "text-ink hover:bg-bg-alt"}`}
       >
         EN
       </Link>

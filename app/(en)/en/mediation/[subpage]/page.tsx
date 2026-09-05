@@ -42,7 +42,7 @@ export default function MediationSubPageEn({ params }: { params: { subpage: stri
       </div>
 
       <div className="mt-10 max-w-3xl rounded-card border border-accent-soft/60 bg-surface p-6">
-        <h2 className="text-base font-bold text-ink">What can be mediated</h2>
+        <h2 className="text-base font-bold text-ink">{sub.listTitleEn}</h2>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
           {sub.whatCanBeMediatedEn!.map((item) => (
             <li key={item}>{item}</li>

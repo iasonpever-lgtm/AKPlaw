@@ -1,39 +1,80 @@
-import { pillars } from "./practice-areas";
-import { mediationSubPages } from "./mediation";
-import { immigrationEl, immigrationEn } from "./immigration";
-
 export type NavChild = { label: string; href: string };
 export type NavItem = { label: string; href: string; children?: NavChild[] };
 
-// Greek main-site navigation: About, the four pillars, Mediation, Contact —
-// visible on every page per spec, each pillar expandable to its sub-pages.
+// Authoritative top-level taxonomy (client review round, 2026-09). Nine items:
+// Home, six practice groups (Golden Visa is its own standalone group, not
+// nested under Real Estate), About Me, Contact. The locale switch renders as
+// the last nav item (see Header.tsx), not as a separate control.
+//
+// "&" convention — HEADER NAV ONLY: every "και" / "and" inside these
+// top-level labels and their dropdown children is written as "&". This is
+// scoped to the nav; prose everywhere else on the site keeps "και" / "and".
+//
+// Dropdown parents are a real link (to the group's own overview page) plus a
+// separate caret toggle — there is no duplicate "Overview" link inside the
+// dropdown panel.
+
 export const mainNav: NavItem[] = [
-  { label: "Σχετικά", href: "/sxetika" },
+  { label: "Αρχική", href: "/" },
   {
-    label: pillars[0].title,
-    href: `/${pillars[0].slug}`,
-    children: pillars[0].subPages.map((s) => ({ label: s.title, href: `/${pillars[0].slug}/${s.slug}` })),
+    label: "Οικογενειακό & Κληρονομικό Δίκαιο",
+    href: "/oikogeneiako-klironomiko-dikaio",
+    children: [
+      { label: "Διαζύγιο & διάσταση", href: "/oikogeneiako-klironomiko-dikaio/diazygio-diastasi" },
+      { label: "Διατροφή", href: "/oikogeneiako-klironomiko-dikaio/diatrofi" },
+      { label: "Επιμέλεια & επικοινωνία τέκνων", href: "/oikogeneiako-klironomiko-dikaio/epimeleia-epikoinonia-teknon" },
+      { label: "Περιουσιακές σχέσεις συζύγων", href: "/oikogeneiako-klironomiko-dikaio/periousiakes-sxeseis-syzygon" },
+      { label: "Κληρονομικές υποθέσεις", href: "/oikogeneiako-klironomiko-dikaio/klironomikes-ypotheseis" },
+      { label: "Διαθήκες & αποδοχή κληρονομίας", href: "/oikogeneiako-klironomiko-dikaio/diathikes-apodoxi-klironomias" },
+    ],
   },
   {
-    label: pillars[1].title,
-    href: `/${pillars[1].slug}`,
-    children: pillars[1].subPages.map((s) => ({ label: s.title, href: `/${pillars[1].slug}/${s.slug}` })),
+    label: "Δίκαιο Ακινήτων",
+    href: "/akinita",
+    children: [
+      { label: "Αγοραπωλησίες & μεταβιβάσεις ακινήτων", href: "/akinita/agorapolisies-metavivaseis-akiniton" },
+      { label: "Έλεγχος τίτλων & Κτηματολόγιο", href: "/akinita/elegxos-titlon-ktimatologio" },
+      { label: "Μισθώσεις ακινήτων", href: "/akinita/misthoseis-akiniton" },
+      { label: "Ιδιοκτησιακές διαφορές & οριζόντια ιδιοκτησία", href: "/akinita/idioktisiakes-diafores-orizontia-idioktisia" },
+    ],
   },
   {
-    label: pillars[2].title,
-    href: `/${pillars[2].slug}`,
-    children: pillars[2].subPages.map((s) => ({ label: s.title, href: `/${pillars[2].slug}/${s.slug}` })),
+    label: "Golden Visa",
+    href: "/golden-visa",
+    children: [
+      { label: "Προϋποθέσεις & επενδυτικές επιλογές", href: "/golden-visa/proipotheseis-ependytikes-epiloges" },
+      { label: "Αγορά & νομικός έλεγχος ακινήτου", href: "/golden-visa/agora-nomikos-elegxos-akinitou" },
+      { label: "Υποβολή αίτησης & έκδοση άδειας", href: "/golden-visa/ypovoli-aitisis-ekdosi-adeias" },
+    ],
   },
   {
-    label: immigrationEl.title,
-    href: `/${immigrationEl.slug}`,
-    children: immigrationEl.subPages.map((s) => ({ label: s.title, href: `/${immigrationEl.slug}/${s.slug}` })),
+    label: "Εταιρικό & Εμπορικό Δίκαιο",
+    href: "/etairiko-emporiko-dikaio",
+    children: [
+      { label: "Σύσταση & λειτουργία εταιρειών", href: "/etairiko-emporiko-dikaio/sistasi-leitourgia-etairion" },
+      { label: "Εμπορικές συμβάσεις", href: "/etairiko-emporiko-dikaio/emporikes-symvaseis" },
+      { label: "Εταιρικές & εμπορικές διαφορές", href: "/etairiko-emporiko-dikaio/etairikes-emporikes-diafores" },
+      { label: "Συμβάσεις εργασίας", href: "/etairiko-emporiko-dikaio/symvaseis-ergasias" },
+    ],
+  },
+  {
+    label: "Δίκαιο Αλλοδαπών",
+    href: "/dikaio-allodapon",
+    children: [
+      { label: "Έκδοση & ανανέωση αδειών διαμονής", href: "/dikaio-allodapon/ekdosi-ananeosi-adeion-diamonis" },
+      { label: "Απόκτηση ελληνικής ιθαγένειας", href: "/dikaio-allodapon/apoktisi-ellinikis-ithageneias" },
+      { label: "Οικογενειακή επανένωση", href: "/dikaio-allodapon/oikogeneiaki-epanenosi" },
+    ],
   },
   {
     label: "Διαμεσολάβηση",
     href: "/diamesolavisi",
-    children: mediationSubPages.map((s) => ({ label: s.title, href: `/diamesolavisi/${s.slug}` })),
+    children: [
+      { label: "Η διαδικασία της διαμεσολάβησης", href: "/diamesolavisi/i-diadikasia-diamesolavisis" },
+      { label: "Αστικές & Εμπορικές διαφορές", href: "/diamesolavisi/astikes-emporikes-diafores" },
+    ],
   },
+  { label: "Σχετικά με εμένα", href: "/sxetika" },
   { label: "Επικοινωνία", href: "/epikoinonia" },
 ];
 
@@ -42,35 +83,67 @@ export const footerNav: NavChild[] = [
   { label: "Πολιτική Απορρήτου", href: "/apporrito" },
 ];
 
-// English mirror of mainNav — same shape, English labels/slugs, used by the
-// entire /en/... route tree (not just Immigration).
 export const mainNavEn: NavItem[] = [
-  { label: "About", href: "/en/about" },
+  { label: "Home", href: "/en" },
   {
-    label: pillars[0].titleEn!,
-    href: `/en/${pillars[0].slugEn}`,
-    children: pillars[0].subPages.map((s) => ({ label: s.titleEn!, href: `/en/${pillars[0].slugEn}/${s.slugEn}` })),
+    label: "Family & Inheritance Law",
+    href: "/en/family-inheritance-law",
+    children: [
+      { label: "Divorce & Separation", href: "/en/family-inheritance-law/divorce-separation" },
+      { label: "Maintenance", href: "/en/family-inheritance-law/maintenance" },
+      { label: "Child Custody & Contact", href: "/en/family-inheritance-law/child-custody-contact" },
+      { label: "Marital Property Relations", href: "/en/family-inheritance-law/marital-property-relations" },
+      { label: "Inheritance Matters", href: "/en/family-inheritance-law/inheritance-matters" },
+      { label: "Wills & Acceptance of Inheritance", href: "/en/family-inheritance-law/wills-acceptance-inheritance" },
+    ],
   },
   {
-    label: pillars[1].titleEn!,
-    href: `/en/${pillars[1].slugEn}`,
-    children: pillars[1].subPages.map((s) => ({ label: s.titleEn!, href: `/en/${pillars[1].slugEn}/${s.slugEn}` })),
+    label: "Real Estate Law",
+    href: "/en/real-estate",
+    children: [
+      { label: "Property Sales & Transfers", href: "/en/real-estate/property-sales-transfers" },
+      { label: "Title Searches & Land Registry", href: "/en/real-estate/title-searches-land-registry" },
+      { label: "Property Leases", href: "/en/real-estate/property-leases" },
+      { label: "Ownership Disputes & Horizontal Property", href: "/en/real-estate/ownership-disputes-horizontal-property" },
+    ],
   },
   {
-    label: pillars[2].titleEn!,
-    href: `/en/${pillars[2].slugEn}`,
-    children: pillars[2].subPages.map((s) => ({ label: s.titleEn!, href: `/en/${pillars[2].slugEn}/${s.slugEn}` })),
+    label: "Golden Visa",
+    href: "/en/golden-visa",
+    children: [
+      { label: "Requirements & Investment Options", href: "/en/golden-visa/requirements-investment-options" },
+      { label: "Property Purchase & Legal Due Diligence", href: "/en/golden-visa/property-purchase-legal-due-diligence" },
+      { label: "Application Submission & Permit Issuance", href: "/en/golden-visa/application-submission-permit-issuance" },
+    ],
   },
   {
-    label: immigrationEn.title,
-    href: `/en/${immigrationEn.slug}`,
-    children: immigrationEn.subPages.map((s) => ({ label: s.title, href: `/en/${immigrationEn.slug}/${s.slug}` })),
+    label: "Corporate & Commercial Law",
+    href: "/en/corporate-commercial-law",
+    children: [
+      { label: "Company Formation & Operation", href: "/en/corporate-commercial-law/company-formation-operation" },
+      { label: "Commercial Contracts", href: "/en/corporate-commercial-law/commercial-contracts" },
+      { label: "Corporate & Commercial Disputes", href: "/en/corporate-commercial-law/corporate-commercial-disputes" },
+      { label: "Employment Contracts", href: "/en/corporate-commercial-law/employment-contracts" },
+    ],
+  },
+  {
+    label: "Immigration Law",
+    href: "/en/immigration-law",
+    children: [
+      { label: "Issuance & Renewal of Residence Permits", href: "/en/immigration-law/issuance-renewal-residence-permits" },
+      { label: "Acquisition of Greek Citizenship", href: "/en/immigration-law/acquisition-greek-citizenship" },
+      { label: "Family Reunification", href: "/en/immigration-law/family-reunification" },
+    ],
   },
   {
     label: "Mediation",
     href: "/en/mediation",
-    children: mediationSubPages.map((s) => ({ label: s.titleEn!, href: `/en/mediation/${s.slugEn}` })),
+    children: [
+      { label: "The Mediation Process", href: "/en/mediation/mediation-process" },
+      { label: "Civil & Commercial Disputes", href: "/en/mediation/civil-commercial-disputes" },
+    ],
   },
+  { label: "About Me", href: "/en/about" },
   { label: "Contact", href: "/en/contact" },
 ];
 

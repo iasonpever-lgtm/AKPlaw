@@ -4,19 +4,70 @@ import Container from "@/components/Container";
 import { CardLink } from "@/components/Card";
 import CTASection from "@/components/CTASection";
 import GeometricAccent from "@/components/GeometricAccent";
-import { pillars } from "@/content/practice-areas";
-import { immigrationEl } from "@/content/immigration";
 
 export const metadata: Metadata = {
   title: "Δικηγόρος · Διαμεσολαβήτρια, Αθήνα",
   description:
-    "Ατομική δικηγορία στην Αθήνα: οικογενειακό, αστικό, εμπορικό δίκαιο, ακίνητα και μεταναστευτικό δίκαιο. Πιστοποιημένη διαμεσολαβήτρια (Ν.4640/2019).",
+    "Δικηγορικές υπηρεσίες στην Αθήνα σε υποθέσεις ιδιωτικού δικαίου: οικογενειακό και κληρονομικό δίκαιο, δίκαιο ακινήτων, εταιρικές και εμπορικές υποθέσεις, δίκαιο αλλοδαπών. Διαμεσολάβηση σε αστικές και εμπορικές διαφορές.",
   openGraph: {
-    title: "AKP Law — Δικηγόρος · Διαμεσολαβήτρια, Αθήνα",
+    title: "AKP law firm — Δικηγόρος · Διαμεσολαβήτρια, Αθήνα",
     description:
-      "Ατομική δικηγορία στην Αθήνα: οικογενειακό, αστικό, εμπορικό δίκαιο, ακίνητα και μεταναστευτικό δίκαιο.",
+      "Δικηγορικές υπηρεσίες στην Αθήνα σε υποθέσεις ιδιωτικού δικαίου, με έμφαση στο οικογενειακό και κληρονομικό δίκαιο, στο δίκαιο ακινήτων, στις εταιρικές και εμπορικές υποθέσεις και στο δίκαιο αλλοδαπών.",
   },
 };
+
+const PRACTICE_CARDS = [
+  {
+    title: "Οικογενειακό και Κληρονομικό Δίκαιο",
+    blurb: "Διαζύγιο, διατροφή, επιμέλεια τέκνων και κληρονομικές υποθέσεις",
+    href: "/oikogeneiako-klironomiko-dikaio",
+  },
+  {
+    title: "Δίκαιο Ακινήτων",
+    blurb: "Αγοραπωλησίες, έλεγχος τίτλων, μισθώσεις και ιδιοκτησιακές διαφορές",
+    href: "/akinita",
+  },
+  {
+    title: "Golden Visa",
+    blurb: "Επενδυτικές άδειες διαμονής μέσω απόκτησης ακινήτου",
+    href: "/golden-visa",
+    eyebrow: "Επενδυτικές Άδειες",
+    featured: true,
+  },
+  {
+    title: "Εταιρικό και Εμπορικό Δίκαιο",
+    blurb: "Σύσταση εταιρειών, εμπορικές συμβάσεις, είσπραξη απαιτήσεων και εργασιακές σχέσεις",
+    href: "/etairiko-emporiko-dikaio",
+  },
+  {
+    title: "Δίκαιο Αλλοδαπών",
+    blurb: "Άδειες διαμονής, ιθαγένεια, οικογενειακή επανένωση και άσυλο",
+    href: "/dikaio-allodapon",
+  },
+];
+
+const MEDIATION_POINTS = [
+  {
+    title: "Ουδέτερος και αμερόληπτος ρόλος",
+    body: "Η διαμεσολαβήτρια διευκολύνει τον διάλογο χωρίς να εκπροσωπεί ή να ευνοεί καμία πλευρά.",
+  },
+  {
+    title: "Δομημένη και εμπιστευτική διαδικασία",
+    body: "Η συζήτηση πραγματοποιείται σε ιδιωτικό πλαίσιο, με σεβασμό στις ανάγκες και τις θέσεις κάθε μέρους.",
+  },
+  {
+    title: "Ταχύτερη και συναινετική αντιμετώπιση",
+    body: "Τα μέρη αναζητούν από κοινού μια πρακτική λύση, αποφεύγοντας, όπου είναι δυνατόν, μακρόχρονη δικαστική αντιπαράθεση.",
+  },
+];
+
+const ABOUT_PARAGRAPHS = [
+  "Είμαι δικηγόρος, απόφοιτη της Νομικής Σχολής του Εθνικού και Καποδιστριακού Πανεπιστημίου Αθηνών, εγγεγραμμένη στον Δικηγορικό Σύλλογο Αθηνών και διαπιστευμένη διαμεσολαβήτρια του Υπουργείου Δικαιοσύνης.",
+  "Αναλαμβάνω υποθέσεις ιδιωτικού δικαίου, με ιδιαίτερη έμφαση στο οικογενειακό και κληρονομικό δίκαιο, στο δίκαιο ακινήτων, στις εταιρικές και εμπορικές υποθέσεις, καθώς και στο δίκαιο αλλοδαπών. Παράλληλα, παρέχω υπηρεσίες διαμεσολάβησης σε αστικές και εμπορικές διαφορές.",
+  "Η επιλογή μου να ασχοληθώ με τη δικηγορία πηγάζει από ένα βαθύ και διαχρονικό αίσθημα δικαιοσύνης. Από μικρή ηλικία δυσκολευόμουν να αποδεχθώ την αδικία και αισθανόμουν την ανάγκη να υπερασπίζομαι εκείνον που χρειάζεται στήριξη. Σήμερα, οι νομικές μου γνώσεις αποτελούν τα μέσα με τα οποία μπορώ να προστατεύω ουσιαστικά τα δικαιώματα και τα συμφέροντα κάθε ανθρώπου που μου εμπιστεύεται την υπόθεσή του.",
+  "Για εμένα, κάθε υπόθεση είναι ξεχωριστή, όπως ξεχωριστός είναι και ο άνθρωπος που βρίσκεται πίσω από αυτή. Στόχος μου είναι να δημιουργώ από την πρώτη επικοινωνία μια σχέση εμπιστοσύνης, ακόμη και όταν κάποιος απευθύνεται σε εμένα μόνο για μια αρχική νομική γνώμη. Ακούω προσεκτικά, εξετάζω τις ιδιαίτερες συνθήκες και επιδιώκω να προσφέρω υπεύθυνη, ειλικρινή και πρακτική καθοδήγηση.",
+  "Θεωρώ εξίσου σημαντικό ο πελάτης να κατανοεί όχι μόνο τι κάνουμε, αλλά και γιατί το κάνουμε. Για τον λόγο αυτό, εξηγώ με σαφή και κατανοητό τρόπο τη διαδικασία, τις διαθέσιμες επιλογές, τις πιθανές δυσκολίες και όσα μπορεί ρεαλιστικά να αναμένει σε κάθε στάδιο. Η νομική υποστήριξη, για εμένα, δεν περιορίζεται στον χειρισμό μιας υπόθεσης· σημαίνει να στέκομαι δίπλα στον άνθρωπο που με εμπιστεύεται και να αποτελώ την ασπίδα του απέναντι στην αδικία.",
+];
 
 export default function HomePage() {
   return (
@@ -35,11 +86,13 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <p className="text-sm font-bold uppercase tracking-wide text-accent">Δικηγόρος · Διαμεσολαβήτρια</p>
             <h1 className="mt-3 text-4xl font-extrabold leading-tight text-ink sm:text-5xl">
-              Νομική καθοδήγηση με σαφήνεια, σε κάθε στάδιο της υπόθεσής σας
+              Νομική καθοδήγηση με σαφήνεια σε κάθε στάδιο της υπόθεσής σας
             </h1>
             <p className="mt-5 text-lg text-ink-soft">
-              Ατομική δικηγορία στην Αθήνα, με αντικείμενο το οικογενειακό και αστικό δίκαιο, τα ακίνητα, το
-              εταιρικό &amp; εμπορικό δίκαιο και το μεταναστευτικό δίκαιο — καθώς και υπηρεσίες διαμεσολάβησης.
+              Παροχή δικηγορικών υπηρεσιών στην Αθήνα σε υποθέσεις ιδιωτικού δικαίου, με ιδιαίτερη έμφαση στο
+              οικογενειακό και κληρονομικό δίκαιο, στο δίκαιο ακινήτων, στις εταιρικές και εμπορικές υποθέσεις
+              και στο δίκαιο αλλοδαπών. Παρέχονται επίσης υπηρεσίες διαμεσολάβησης σε αστικές και εμπορικές
+              διαφορές.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -64,72 +117,71 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">Τομείς Πρακτικής</h2>
             <p className="mt-3 text-ink-soft">
-              Τέσσερις βασικοί πυλώνες νομικών υπηρεσιών, οργανωμένοι ώστε να βρείτε εύκολα το θέμα που σας αφορά.
+              Οι βασικοί τομείς νομικών υπηρεσιών, οργανωμένοι ώστε να βρείτε εύκολα το θέμα που σας αφορά.
             </p>
           </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map((pillar) => (
-              <CardLink key={pillar.slug} href={`/${pillar.slug}`} title={pillar.title} blurb={pillar.tagline} />
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {PRACTICE_CARDS.map((card) => (
+              <CardLink
+                key={card.href}
+                href={card.href}
+                title={card.title}
+                blurb={card.blurb}
+                eyebrow={card.eyebrow}
+                featured={card.featured}
+              />
             ))}
-            <CardLink
-              href={`/${immigrationEl.slug}`}
-              title={immigrationEl.title}
-              blurb={immigrationEl.tagline}
-              eyebrow="EN / ΕΛ"
-            />
           </div>
         </Container>
       </section>
 
       <section className="border-y border-accent-soft/50 bg-bg-alt py-16 sm:py-20">
         <Container>
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
             <div>
               <p className="text-sm font-bold uppercase tracking-wide text-accent">Διαμεσολάβηση</p>
               <h2 className="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">
-                Μια πιο ήπια οδός επίλυσης, όταν είναι εφικτή
+                Μια ταχύτερη και πιο ανθρώπινη οδός επίλυσης διαφορών
               </h2>
               <p className="mt-4 text-ink-soft">
-                Ως πιστοποιημένη διαμεσολαβήτρια (Ν.4640/2019), προσφέρουμε επίσης υπηρεσίες διαμεσολάβησης σε
-                οικογενειακές, εμπορικές και αστικές διαφορές — μια διαδικασία όπου κανένα μέρος δεν εκπροσωπείται
-                μονομερώς, και ο στόχος είναι τα ίδια τα μέρη να καταλήξουν σε συμφωνία.
+                Ως διαπιστευμένη διαμεσολαβήτρια, αναλαμβάνω τη διεξαγωγή διαμεσολαβήσεων σε αστικές και
+                εμπορικές διαφορές. Η διαμεσολάβηση προσφέρει στα μέρη τη δυνατότητα να συζητήσουν τη διαφορά
+                τους σε ένα ουδέτερο, οργανωμένο και απολύτως εμπιστευτικό πλαίσιο, με στόχο την εξεύρεση μιας
+                αμοιβαία αποδεκτής λύσης. Σε αντίθεση με μια μακρά και συχνά συγκρουσιακή δικαστική διαδικασία,
+                μπορεί να οδηγήσει σε ουσιαστική και ταχύτερη επίλυση, με τα ίδια τα μέρη να διατηρούν τον
+                έλεγχο των αποφάσεων που τα αφορούν.
               </p>
-              <Link href="/diamesolavisi" className="mt-5 inline-block text-sm font-semibold text-accent hover:underline">
+              <Link
+                href="/diamesolavisi"
+                className="mt-5 inline-block text-sm font-semibold text-accent hover:underline"
+              >
                 Περισσότερα για τη Διαμεσολάβηση →
               </Link>
             </div>
-            <div className="rounded-card border border-accent-soft/60 bg-surface p-6">
-              <ul className="space-y-3 text-sm text-ink">
-                <li className="flex gap-2">
-                  <span aria-hidden="true" className="text-accent">✓</span> Ουδέτερος ρόλος — καμία πλευρά δεν εκπροσωπείται
+            <ul className="space-y-4">
+              {MEDIATION_POINTS.map((point) => (
+                <li key={point.title} className="rounded-card border border-accent-soft/60 bg-surface p-5">
+                  <h3 className="text-base font-bold text-ink">{point.title}</h3>
+                  <p className="mt-1.5 text-sm text-ink-soft">{point.body}</p>
                 </li>
-                <li className="flex gap-2">
-                  <span aria-hidden="true" className="text-accent">✓</span> Συζήτηση με δομή, σε ιδιωτικό και εμπιστευτικό πλαίσιο
-                </li>
-                <li className="flex gap-2">
-                  <span aria-hidden="true" className="text-accent">✓</span> Η συμφωνία που προκύπτει μπορεί να αποκτήσει εκτελεστό τίτλο
-                </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>
 
       <section className="py-16 sm:py-20">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:items-start">
             <div className="mx-auto aspect-square w-48 rounded-full bg-bg-alt sm:w-64 lg:mx-0" aria-hidden="true" />
             <div>
-              <p className="text-sm font-bold uppercase tracking-wide text-accent">Σχετικά</p>
-              <h2 className="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">Λίγα λόγια για τη δικηγόρο</h2>
-              <p className="mt-4 text-ink-soft">
-                Δικηγόρος Αθηνών και πιστοποιημένη διαμεσολαβήτρια, με αντικείμενο το οικογενειακό, αστικό,
-                εμπορικό και μεταναστευτικό δίκαιο. Η προσέγγιση δίνει έμφαση στην κατανοητή επεξήγηση της
-                διαδικασίας, ώστε κάθε πελάτης να γνωρίζει τι να περιμένει σε κάθε στάδιο.
-              </p>
-              <Link href="/sxetika" className="mt-5 inline-block text-sm font-semibold text-accent hover:underline">
-                Δείτε το πλήρες βιογραφικό →
-              </Link>
+              <p className="text-sm font-bold uppercase tracking-wide text-accent">Σχετικά με εμένα</p>
+              <h2 className="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">Η προσέγγισή μου</h2>
+              <div className="prose-body mt-4 space-y-4 text-ink-soft">
+                {ABOUT_PARAGRAPHS.map((p) => (
+                  <p key={p.slice(0, 24)}>{p}</p>
+                ))}
+              </div>
             </div>
           </div>
         </Container>

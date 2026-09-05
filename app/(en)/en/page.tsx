@@ -4,18 +4,70 @@ import Container from "@/components/Container";
 import { CardLink } from "@/components/Card";
 import CTASection from "@/components/CTASection";
 import GeometricAccent from "@/components/GeometricAccent";
-import { pillars } from "@/content/practice-areas";
-import { immigrationEn } from "@/content/immigration";
 
 export const metadata: Metadata = {
-  title: "Lawyer · Mediator, Athens",
+  title: "Advocate · Mediator, Athens",
   description:
-    "Sole legal practice in Athens: family, civil, corporate and real estate law, plus immigration law. Certified mediator (Law 4640/2019).",
+    "Legal services in Athens for private-law matters: family and inheritance law, real estate law, corporate and commercial matters, immigration law. Mediation in civil and commercial disputes.",
   openGraph: {
-    title: "AKP Law — Lawyer · Mediator, Athens",
-    description: "Sole legal practice in Athens: family, civil, corporate and real estate law, plus immigration law.",
+    title: "AKP law firm — Advocate · Mediator, Athens",
+    description:
+      "Legal services in Athens for private-law matters, with particular focus on family and inheritance law, real estate law, corporate and commercial matters, and immigration law.",
   },
 };
+
+const PRACTICE_CARDS = [
+  {
+    title: "Family and Inheritance Law",
+    blurb: "Divorce, maintenance, child custody and inheritance matters",
+    href: "/en/family-inheritance-law",
+  },
+  {
+    title: "Real Estate Law",
+    blurb: "Sales, title searches, leases and ownership disputes",
+    href: "/en/real-estate",
+  },
+  {
+    title: "Golden Visa",
+    blurb: "Investor residence permits through the acquisition of property",
+    href: "/en/golden-visa",
+    eyebrow: "Investor Permits",
+    featured: true,
+  },
+  {
+    title: "Corporate and Commercial Law",
+    blurb: "Company formation, commercial contracts, debt recovery and employment relations",
+    href: "/en/corporate-commercial-law",
+  },
+  {
+    title: "Immigration Law",
+    blurb: "Residence permits, citizenship, family reunification and asylum",
+    href: "/en/immigration-law",
+  },
+];
+
+const MEDIATION_POINTS = [
+  {
+    title: "A neutral, impartial role",
+    body: "The mediator facilitates dialogue without representing or favouring either side.",
+  },
+  {
+    title: "A structured, confidential process",
+    body: "The discussion takes place in a private setting, with respect for each party's needs and positions.",
+  },
+  {
+    title: "A faster, consensual approach",
+    body: "The parties look together for a practical solution, avoiding a drawn-out court dispute wherever possible.",
+  },
+];
+
+const ABOUT_PARAGRAPHS = [
+  "I am a lawyer, a graduate of the Law School of the National and Kapodistrian University of Athens, a member of the Athens Bar Association and an accredited mediator of the Ministry of Justice.",
+  "I take on private-law matters, with particular focus on family and inheritance law, real estate law, corporate and commercial matters, and immigration law. Alongside this, I provide mediation services in civil and commercial disputes.",
+  "My choice to practise law comes from a deep and long-standing sense of justice. From an early age I found it hard to accept injustice and felt the need to stand up for those who need support. Today, my legal knowledge is the means by which I can meaningfully protect the rights and interests of every person who entrusts their case to me.",
+  "For me, every case is distinct, just as the person behind it is distinct. My aim is to build a relationship of trust from the very first contact, even when someone approaches me only for an initial legal opinion. I listen carefully, examine the particular circumstances, and seek to offer responsible, honest and practical guidance.",
+  "I consider it equally important that the client understands not only what we are doing, but also why we are doing it. For this reason, I explain the process, the available options, the potential difficulties, and what can realistically be expected at each stage, in a clear and comprehensible way. Legal support, for me, is not limited to handling a case; it means standing beside the person who trusts me and being their shield against injustice.",
+];
 
 export default function HomePageEn() {
   return (
@@ -32,20 +84,21 @@ export default function HomePageEn() {
         <GeometricAccent className="pointer-events-none absolute -right-16 -top-16 h-80 w-80 sm:h-[28rem] sm:w-[28rem]" />
         <Container className="relative py-16 sm:py-24">
           <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-wide text-accent">Lawyer · Mediator</p>
+            <p className="text-sm font-bold uppercase tracking-wide text-accent">Advocate · Mediator</p>
             <h1 className="mt-3 text-4xl font-extrabold leading-tight text-ink sm:text-5xl">
-              Clear legal guidance, at every stage of your matter
+              Legal guidance with clarity, at every stage of your case
             </h1>
             <p className="mt-5 text-lg text-ink-soft">
-              A sole legal practice in Athens, covering family and civil law, real estate, corporate &amp;
-              commercial law, and immigration law — as well as mediation services.
+              Legal services in Athens for private-law matters, with particular focus on family and inheritance
+              law, real estate law, corporate and commercial matters, and immigration law. Mediation services
+              are also available for civil and commercial disputes.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/en/contact"
                 className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-surface hover:opacity-90"
               >
-                Book a Consultation
+                Book an Appointment
               </Link>
               <Link
                 href="/en/about"
@@ -63,72 +116,70 @@ export default function HomePageEn() {
           <div className="max-w-2xl">
             <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">Practice Areas</h2>
             <p className="mt-3 text-ink-soft">
-              Four core pillars of legal services, organised so you can quickly find the matter that concerns you.
+              The core areas of legal service, organised so you can quickly find the matter that concerns you.
             </p>
           </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map((pillar) => (
-              <CardLink key={pillar.slugEn} href={`/en/${pillar.slugEn}`} title={pillar.titleEn!} blurb={pillar.taglineEn!} />
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {PRACTICE_CARDS.map((card) => (
+              <CardLink
+                key={card.href}
+                href={card.href}
+                title={card.title}
+                blurb={card.blurb}
+                eyebrow={card.eyebrow}
+                featured={card.featured}
+              />
             ))}
-            <CardLink
-              href={`/en/${immigrationEn.slug}`}
-              title={immigrationEn.title}
-              blurb={immigrationEn.tagline}
-              eyebrow="EN / ΕΛ"
-            />
           </div>
         </Container>
       </section>
 
       <section className="border-y border-accent-soft/50 bg-bg-alt py-16 sm:py-20">
         <Container>
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
             <div>
               <p className="text-sm font-bold uppercase tracking-wide text-accent">Mediation</p>
               <h2 className="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">
-                A gentler route to resolution, when it fits
+                A faster and more humane route to resolving disputes
               </h2>
               <p className="mt-4 text-ink-soft">
-                As a certified mediator (Law 4640/2019), we also offer mediation services for family, commercial
-                and civil disputes — a process where neither side is represented one-sidedly, and the aim is for
-                the parties themselves to reach an agreement.
+                As an accredited mediator, I conduct mediations in civil and commercial disputes. Mediation
+                gives the parties the opportunity to discuss their dispute in a neutral, structured and strictly
+                confidential setting, with the aim of finding a mutually acceptable solution. Unlike a long and
+                often adversarial court process, it can lead to a substantive and faster resolution, with the
+                parties themselves retaining control of the decisions that concern them.
               </p>
-              <Link href="/en/mediation" className="mt-5 inline-block text-sm font-semibold text-accent hover:underline">
+              <Link
+                href="/en/mediation"
+                className="mt-5 inline-block text-sm font-semibold text-accent hover:underline"
+              >
                 More about Mediation →
               </Link>
             </div>
-            <div className="rounded-card border border-accent-soft/60 bg-surface p-6">
-              <ul className="space-y-3 text-sm text-ink">
-                <li className="flex gap-2">
-                  <span aria-hidden="true" className="text-accent">✓</span> Neutral role — neither side is represented
+            <ul className="space-y-4">
+              {MEDIATION_POINTS.map((point) => (
+                <li key={point.title} className="rounded-card border border-accent-soft/60 bg-surface p-5">
+                  <h3 className="text-base font-bold text-ink">{point.title}</h3>
+                  <p className="mt-1.5 text-sm text-ink-soft">{point.body}</p>
                 </li>
-                <li className="flex gap-2">
-                  <span aria-hidden="true" className="text-accent">✓</span> Structured discussion, in a private and confidential setting
-                </li>
-                <li className="flex gap-2">
-                  <span aria-hidden="true" className="text-accent">✓</span> A resulting agreement can be given enforceable status
-                </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>
 
       <section className="py-16 sm:py-20">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:items-start">
             <div className="mx-auto aspect-square w-48 rounded-full bg-bg-alt sm:w-64 lg:mx-0" aria-hidden="true" />
             <div>
-              <p className="text-sm font-bold uppercase tracking-wide text-accent">About</p>
-              <h2 className="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">A little about the lawyer</h2>
-              <p className="mt-4 text-ink-soft">
-                An Athens lawyer and certified mediator, covering family, civil, corporate and immigration law.
-                The approach emphasises a clear explanation of process, so every client knows what to expect at
-                each stage.
-              </p>
-              <Link href="/en/about" className="mt-5 inline-block text-sm font-semibold text-accent hover:underline">
-                See the full profile →
-              </Link>
+              <p className="text-sm font-bold uppercase tracking-wide text-accent">About Me</p>
+              <h2 className="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">My approach</h2>
+              <div className="prose-body mt-4 space-y-4 text-ink-soft">
+                {ABOUT_PARAGRAPHS.map((p) => (
+                  <p key={p.slice(0, 24)}>{p}</p>
+                ))}
+              </div>
             </div>
           </div>
         </Container>

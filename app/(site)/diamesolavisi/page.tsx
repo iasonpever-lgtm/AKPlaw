@@ -7,7 +7,7 @@ import { mediationIntro, mediationSubPages } from "@/content/mediation";
 export const metadata: Metadata = {
   title: "Διαμεσολάβηση",
   description:
-    "Πιστοποιημένη διαμεσολαβήτρια (Ν.4640/2019) — οικογενειακή, εμπορική και αστική διαμεσολάβηση ως πιο ήπια οδός επίλυσης διαφορών, εκτός δικαστηρίου.",
+    "Διαπιστευμένη διαμεσολαβήτρια (Ν.4640/2019) — διαμεσολάβηση σε αστικές και εμπορικές διαφορές ως ταχύτερη οδός επίλυσης, εκτός δικαστηρίου.",
 };
 
 export default function MediationLandingPage() {
@@ -28,7 +28,7 @@ export default function MediationLandingPage() {
       </section>
 
       <Container className="py-14 sm:py-20">
-        <h2 className="text-2xl font-extrabold text-ink">Πεδία Διαμεσολάβησης</h2>
+        <h2 className="text-2xl font-extrabold text-ink">Στην ενότητα αυτή</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {mediationSubPages.map((sub) => (
             <CardLink key={sub.slug} href={`/diamesolavisi/${sub.slug}`} title={sub.title} blurb={sub.cardBlurb} />

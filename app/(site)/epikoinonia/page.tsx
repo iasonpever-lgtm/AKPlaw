@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <Container className="py-14 sm:py-20">
-      <PageHeader eyebrow="Επικοινωνία" title="Κλείστε Ραντεβού" lead="Συμπληρώστε τη φόρμα ή επικοινωνήστε απευθείας — θα σας απαντήσουμε το συντομότερο δυνατό." />
+      <PageHeader eyebrow="Επικοινωνία" title="Κλείστε Ραντεβού" lead="Συμπληρώστε τη φόρμα ή επικοινωνήστε απευθείας — θα σας απαντήσω το συντομότερο δυνατό." />
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
         <ContactForm />

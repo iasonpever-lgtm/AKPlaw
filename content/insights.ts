@@ -56,8 +56,8 @@ export const insightPosts: InsightPost[] = [
       "In both cases, each spouse needs their own lawyer, even when the agreement is complete — the lawyer's role here is to make sure the agreement correctly reflects the client's wishes and is legally complete.",
       "If at some point there is no agreement — for example on custody or property — the matter cannot proceed as consensual and the court route is considered instead. How realistic it is to reach full agreement depends on each couple's specific situation and is discussed at the initial meeting.",
     ],
-    relatedHref: { label: "Οικογενειακό Δίκαιο", href: "/oikogeneiako-astiko-dikaio/oikogeneiako-dikaio" },
-    relatedHrefEn: { label: "Family Law", href: "/en/family-civil-law/family-law" },
+    relatedHref: { label: "Διαζύγιο & Διάσταση", href: "/oikogeneiako-klironomiko-dikaio/diazygio-diastasi" },
+    relatedHrefEn: { label: "Divorce & Separation", href: "/en/family-inheritance-law/divorce-separation" },
   },
   {
     slug: "epimeleia-teknon-ti-simainei",
@@ -87,8 +87,8 @@ export const insightPosts: InsightPost[] = [
       "The first and preferred way to arrange this is by agreement between the parents, recorded in writing — either as part of a consensual divorce or independently. Where there is no agreement, either parent can ask the court to decide the matter, which it always does with the child's best interests as the guiding principle.",
       "A custody arrangement is not necessarily final — if circumstances change materially, a new arrangement can be sought, either by agreement or through the courts.",
     ],
-    relatedHref: { label: "Οικογενειακή Διαμεσολάβηση", href: "/diamesolavisi/oikogeneiaki-diamesolavisi" },
-    relatedHrefEn: { label: "Family Mediation", href: "/en/mediation/family-mediation" },
+    relatedHref: { label: "Επιμέλεια & Επικοινωνία Τέκνων", href: "/oikogeneiako-klironomiko-dikaio/epimeleia-epikoinonia-teknon" },
+    relatedHrefEn: { label: "Child Custody & Contact", href: "/en/family-inheritance-law/child-custody-contact" },
   },
 ];
 

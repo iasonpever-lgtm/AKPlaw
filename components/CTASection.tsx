@@ -8,8 +8,8 @@ const COPY = {
   },
   en: {
     title: "Discuss your situation",
-    body: "Book an initial consultation so we can discuss your specific matter and the next steps.",
-    cta: "Book a Consultation",
+    body: "Book an appointment for an initial meeting, so we can discuss your specific case and the next steps.",
+    cta: "Book an Appointment",
   },
 } as const;
 
