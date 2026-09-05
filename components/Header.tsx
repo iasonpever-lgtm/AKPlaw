@@ -104,7 +104,7 @@ export default function Header({
                   <>
                     <div className="flex items-center">
                       <Link href={item.href} className={NAV_LINK}>
-                        {item.label}
+                        {item.short ?? item.label}
                       </Link>
                       <button
                         type="button"
@@ -136,7 +136,7 @@ export default function Header({
                   </>
                 ) : (
                   <Link href={item.href} className={NAV_LINK}>
-                    {item.label}
+                    {item.short ?? item.label}
                   </Link>
                 )}
               </li>
@@ -148,9 +148,12 @@ export default function Header({
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* Header CTA drops out below ~1400px so the 9-item nav keeps its
+              width there (the CTA is still in the hero, every page footer,
+              and — under lg — the mobile menu). */}
           <Link
             href={contactHref}
-            className="hidden rounded-full bg-accent px-6 py-3 text-[0.96rem] font-semibold text-surface hover:opacity-90 sm:inline-block"
+            className="hidden rounded-full bg-accent px-5 py-2.5 text-[0.95rem] font-semibold text-surface hover:opacity-90 min-[1400px]:inline-block"
           >
             {labels.bookConsultation}
           </Link>

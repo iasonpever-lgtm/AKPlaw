@@ -1,5 +1,13 @@
 export type NavChild = { label: string; href: string };
-export type NavItem = { label: string; href: string; children?: NavChild[] };
+export type NavItem = {
+  label: string;
+  /** Shorter label for the desktop top-level bar only (mobile menu and
+   *  dropdown headings keep the full `label`). Nine practice labels don't
+   *  fit a one-line desktop header at a readable size otherwise. */
+  short?: string;
+  href: string;
+  children?: NavChild[];
+};
 
 // Authoritative top-level taxonomy (client review round, 2026-09). Nine items:
 // Home, six practice groups (Golden Visa is its own standalone group, not
@@ -18,6 +26,7 @@ export const mainNav: NavItem[] = [
   { label: "Αρχική", href: "/" },
   {
     label: "Οικογενειακό & Κληρονομικό Δίκαιο",
+    short: "Οικογενειακό & Κληρονομικό",
     href: "/oikogeneiako-klironomiko-dikaio",
     children: [
       { label: "Διαζύγιο & διάσταση", href: "/oikogeneiako-klironomiko-dikaio/diazygio-diastasi" },
@@ -30,6 +39,7 @@ export const mainNav: NavItem[] = [
   },
   {
     label: "Δίκαιο Ακινήτων",
+    short: "Ακίνητα",
     href: "/akinita",
     children: [
       { label: "Αγοραπωλησίες & μεταβιβάσεις ακινήτων", href: "/akinita/agorapolisies-metavivaseis-akiniton" },
@@ -49,6 +59,7 @@ export const mainNav: NavItem[] = [
   },
   {
     label: "Εταιρικό & Εμπορικό Δίκαιο",
+    short: "Εταιρικό & Εμπορικό",
     href: "/etairiko-emporiko-dikaio",
     children: [
       { label: "Σύσταση & λειτουργία εταιρειών", href: "/etairiko-emporiko-dikaio/sistasi-leitourgia-etairion" },
@@ -59,6 +70,7 @@ export const mainNav: NavItem[] = [
   },
   {
     label: "Δίκαιο Αλλοδαπών",
+    short: "Αλλοδαπών",
     href: "/dikaio-allodapon",
     children: [
       { label: "Έκδοση & ανανέωση αδειών διαμονής", href: "/dikaio-allodapon/ekdosi-ananeosi-adeion-diamonis" },
@@ -74,7 +86,7 @@ export const mainNav: NavItem[] = [
       { label: "Αστικές & Εμπορικές διαφορές", href: "/diamesolavisi/astikes-emporikes-diafores" },
     ],
   },
-  { label: "Σχετικά με εμένα", href: "/sxetika" },
+  { label: "Σχετικά με εμένα", short: "Σχετικά", href: "/sxetika" },
   { label: "Επικοινωνία", href: "/epikoinonia" },
 ];
 
@@ -87,6 +99,7 @@ export const mainNavEn: NavItem[] = [
   { label: "Home", href: "/en" },
   {
     label: "Family & Inheritance Law",
+    short: "Family & Inheritance",
     href: "/en/family-inheritance-law",
     children: [
       { label: "Divorce & Separation", href: "/en/family-inheritance-law/divorce-separation" },
@@ -99,6 +112,7 @@ export const mainNavEn: NavItem[] = [
   },
   {
     label: "Real Estate Law",
+    short: "Real Estate",
     href: "/en/real-estate",
     children: [
       { label: "Property Sales & Transfers", href: "/en/real-estate/property-sales-transfers" },
@@ -118,6 +132,7 @@ export const mainNavEn: NavItem[] = [
   },
   {
     label: "Corporate & Commercial Law",
+    short: "Corporate & Commercial",
     href: "/en/corporate-commercial-law",
     children: [
       { label: "Company Formation & Operation", href: "/en/corporate-commercial-law/company-formation-operation" },
@@ -128,6 +143,7 @@ export const mainNavEn: NavItem[] = [
   },
   {
     label: "Immigration Law",
+    short: "Immigration",
     href: "/en/immigration-law",
     children: [
       { label: "Issuance & Renewal of Residence Permits", href: "/en/immigration-law/issuance-renewal-residence-permits" },
@@ -143,7 +159,7 @@ export const mainNavEn: NavItem[] = [
       { label: "Civil & Commercial Disputes", href: "/en/mediation/civil-commercial-disputes" },
     ],
   },
-  { label: "About Me", href: "/en/about" },
+  { label: "About Me", short: "About", href: "/en/about" },
   { label: "Contact", href: "/en/contact" },
 ];
 

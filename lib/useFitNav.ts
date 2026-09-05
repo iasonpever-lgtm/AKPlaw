@@ -3,25 +3,19 @@
 import { useCallback, useEffect, useRef } from "react";
 
 // Keeps the desktop top-level nav on a single line by uniformly shrinking all
-// nav text (never wrapping) down to a 0.6x floor, driven by one CSS custom
-// property (`--nav-scale`) set on the nav <ul>.
+// nav text (never wrapping) down to a readable floor, driven by one CSS
+// custom property (`--nav-scale`) set on the nav <ul>.
 //
-// Deliberate, provisional choice pending the lawyer's input: a wrap-to-two-
-// lines fallback was tried on the review mirrors and explicitly rejected as
-// "even more ugly". At the 0.6x floor the text is legible but tight. Options
-// for improving this later, none yet chosen:
-//   - shorten the two longest labels ("Οικογενειακό & Κληρονομικό Δίκαιο",
-//     "Εταιρικό & Εμπορικό Δίκαιο")
-//   - move 1–2 lower-traffic items into a "More" overflow menu
-//   - accept the current shrink behaviour as final
-//   - split the header into two rows (logo row + full-size nav row below)
-// Do not redesign this without her input.
+// The nav also uses shorter top-level labels on desktop (NavItem.short) and
+// drops the header CTA below ~1400px (Header.tsx) so the labels never have to
+// shrink past the 0.82 floor (~13px). A wrap-to-two-lines fallback was tried
+// on the review mirrors and explicitly rejected.
 //
-// Algorithm (matches the vanilla-JS version validated on the static mirror):
-// measure the nav's available width (clientWidth) against its natural content
-// width (scrollWidth); if content overflows, set
-//   scale = max(0.6, min(1, (available / needed) * 0.97))
-// otherwise reset to 1. Runs on mount, on debounced resize (~100ms), and
+// Algorithm: measure the nav's available width (clientWidth) against its true
+// content width (sum of the shrink-0 children + gaps, since a flex row with
+// overflow:visible never grows scrollWidth); if content overflows, set
+//   scale = max(0.82, min(1, (available / needed) * 0.98))
+// otherwise leave it at 1. Runs on mount, on debounced resize (~100ms), and
 // again once web fonts finish loading (document.fonts.ready).
 export function useFitNav<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);
@@ -40,7 +34,10 @@ export function useFitNav<T extends HTMLElement>() {
     let needed = gap * Math.max(0, kids.length - 1);
     for (const k of kids) needed += k.getBoundingClientRect().width;
     if (needed > available && available > 0) {
-      const scale = Math.max(0.6, Math.min(1, (available / needed) * 0.97));
+      // Floor at 0.82 so the smallest the text gets is ~13px — readable.
+      // Below that width the header CTA drops out (see Header.tsx) to give
+      // the nav back ~190px rather than shrinking the labels further.
+      const scale = Math.max(0.82, Math.min(1, (available / needed) * 0.98));
       el.style.setProperty("--nav-scale", String(scale));
     }
   }, []);
