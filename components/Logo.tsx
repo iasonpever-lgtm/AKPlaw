@@ -1,12 +1,13 @@
 import Link from "next/link";
 
-// Brand mark: the "AKP" geometric monogram (concept 05 from the 2026-09 logo
-// round) — a solid triangular A, a splayed K, and a P with a full round bowl —
-// with the "LAW & MEDIATION" tagline centred beneath it. The whole lockup is
-// one link to the home page.
+// Brand mark: the "AKP" monogram (based on concept 05, 2026-09 logo round)
+// drawn as a single consistent line weight rather than heavy solid blocks —
+// A with a crossbar, a splayed K, and a P with a proper letter bowl — with
+// the "LAW & MEDIATION" tagline centred beneath it. The whole lockup is one
+// link to the home page.
 //
-// One colour throughout (--accent), the way the wordmark has always been —
-// kept conservative rather than tinting each letter differently.
+// Monochrome in --ink (a restrained near-white on the dark ground); the
+// tagline carries the single accent touch.
 //
 // The tagline "Law & Mediation" is a fixed brand element: it stays in English
 // on both the Greek and English site and is never translated.
@@ -21,27 +22,30 @@ export default function Logo({ homeHref = "/" }: { homeHref?: string }) {
       className="flex shrink-0 flex-col items-center gap-[5px] py-1.5"
     >
       <svg
-        viewBox="0 0 240 128"
-        className="h-[30px] w-[56px] sm:h-9 sm:w-[68px]"
+        viewBox="0 0 200 128"
+        className="h-[30px] w-[47px] sm:h-9 sm:w-[56px]"
         aria-hidden="true"
         focusable="false"
-        fill="var(--accent)"
+        fill="none"
+        stroke="var(--ink)"
+        strokeWidth="13"
+        strokeLinecap="butt"
+        strokeLinejoin="round"
       >
-        {/* A — solid right triangle, vertical right edge */}
-        <path d="M68 8 L68 120 L2 120 Z" />
+        {/* A — left diagonal, vertical right leg, crossbar */}
+        <path d="M8 118 L52 12 L52 118" />
+        <path d="M24 70 H52" />
 
-        {/* K — stem + two thick splayed arms meeting at the vertical centre */}
-        <g stroke="var(--accent)" strokeWidth="21" strokeLinecap="butt" fill="none">
-          <path d="M89 8 L89 120" />
-          <path d="M98 64 L152 8" />
-          <path d="M98 64 L152 120" />
-        </g>
+        {/* K — stem + two splayed arms meeting at the vertical centre */}
+        <path d="M76 10 V118" />
+        <path d="M76 64 L122 10" />
+        <path d="M76 64 L122 118" />
 
-        {/* P — stem + full round bowl on the upper half */}
-        <rect x="168" y="8" width="19" height="112" />
-        <path d="M187 6 A 44 44 0 0 1 187 94 Z" />
+        {/* P — stem + bowl */}
+        <path d="M152 118 V10" />
+        <path d="M152 10 A 31 31 0 0 1 152 72" />
       </svg>
-      <span className="whitespace-nowrap text-[0.5rem] font-bold uppercase leading-none tracking-[0.14em] text-white sm:text-[0.56rem]">
+      <span className="whitespace-nowrap text-[0.5rem] font-bold uppercase leading-none tracking-[0.14em] text-accent sm:text-[0.56rem]">
         Law &amp; Mediation
       </span>
     </Link>
