@@ -94,14 +94,14 @@ select:focus-visible,
   font-weight: 600;
   border-radius: 6px;
   font-size: calc(0.96rem * var(--nav-scale));
-  padding: calc(9px * var(--nav-scale)) calc(8px * var(--nav-scale));
+  padding: calc(9px * var(--nav-scale)) calc(6px * var(--nav-scale));
 }
 .nav-caret {
   display: inline-flex;
   align-items: center;
   border-radius: 6px;
   font-size: calc(0.68rem * var(--nav-scale));
-  padding: calc(9px * var(--nav-scale)) calc(3px * var(--nav-scale));
+  padding: calc(9px * var(--nav-scale)) calc(2px * var(--nav-scale));
 }
 .nav-gap {
   gap: calc(1px * var(--nav-scale));

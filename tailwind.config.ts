@@ -20,7 +20,7 @@ const config: Config = {
         card: "10px",
       },
       maxWidth: {
-        content: "1180px",
+        content: "1600px",
       },
     },
   },

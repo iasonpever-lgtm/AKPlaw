@@ -46,7 +46,7 @@ export default function Footer({ locale = "el", privacyHref = "/apporrito", home
 
   return (
     <footer className="border-t border-accent-soft/60 bg-bg-alt">
-      <div className="mx-auto max-w-content px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-content px-4 py-10 sm:px-6 lg:px-10">
         <div className="grid gap-8 sm:grid-cols-2">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wide text-ink-soft">{t.addressTitle}</h2>

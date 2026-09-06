@@ -86,14 +86,18 @@ export default function Header({
       <a href="#main-content" className="skip-link">
         {locale === "en" ? "Skip to content" : "Μετάβαση στο περιεχόμενο"}
       </a>
-      {/* Full-bleed header bar (not capped at max-w-content) so the 9-item
-          nav has the whole viewport width to fit into. */}
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-2 sm:px-6">
+      {/* Same container as every page section (max-w-content + matching
+          padding) so the logo and nav align with the content below. */}
+      <div className="mx-auto flex max-w-content items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-10">
         <Logo homeHref={homeHref} />
 
         <nav aria-label={locale === "en" ? "Primary" : "Κύρια πλοήγηση"} className="hidden min-w-0 flex-1 lg:block">
+          {/* "Home" is dropped from the desktop bar — the logo is the home
+              link. It stays in the mobile menu below. */}
           <ul ref={navRef} className="nav-gap flex flex-nowrap items-center justify-end">
-            {nav.map((item, i) => (
+            {nav
+              .filter((item) => item.href !== homeHref)
+              .map((item, i) => (
               <li
                 key={item.href}
                 className="relative shrink-0"
@@ -148,12 +152,12 @@ export default function Header({
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* Header CTA drops out below ~1400px so the 9-item nav keeps its
+          {/* Header CTA drops out below ~1560px so the 9-item nav keeps its
               width there (the CTA is still in the hero, every page footer,
               and — under lg — the mobile menu). */}
           <Link
             href={contactHref}
-            className="hidden rounded-full bg-accent px-5 py-2.5 text-[0.95rem] font-semibold text-surface hover:opacity-90 min-[1400px]:inline-block"
+            className="hidden rounded-full bg-accent px-5 py-2.5 text-[0.95rem] font-semibold text-surface hover:opacity-90 min-[1560px]:inline-block"
           >
             {labels.bookConsultation}
           </Link>
@@ -176,7 +180,7 @@ export default function Header({
           aria-label={locale === "en" ? "Primary" : "Κύρια πλοήγηση"}
           className="border-t border-accent-soft/60 bg-bg lg:hidden"
         >
-          <ul className="mx-auto max-w-content divide-y divide-accent-soft/30 px-4 py-2 sm:px-6">
+          <ul className="mx-auto max-w-content divide-y divide-accent-soft/30 px-4 py-2 sm:px-6 lg:px-10">
             {nav.map((item) => (
               <li key={item.href} className="py-2">
                 <Link

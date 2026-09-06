@@ -34,10 +34,10 @@ export function useFitNav<T extends HTMLElement>() {
     let needed = gap * Math.max(0, kids.length - 1);
     for (const k of kids) needed += k.getBoundingClientRect().width;
     if (needed > available && available > 0) {
-      // Floor at 0.82 so the smallest the text gets is ~13px — readable.
-      // Below that width the header CTA drops out (see Header.tsx) to give
-      // the nav back ~190px rather than shrinking the labels further.
-      const scale = Math.max(0.82, Math.min(1, (available / needed) * 0.98));
+      // Floor at 0.86 (~13px). "Home" is not in the desktop bar and the
+      // header CTA drops out below ~1560px, so at 1440px+ the labels sit at
+      // full size; only the 1280–1360px range hits the floor.
+      const scale = Math.max(0.86, Math.min(1, (available / needed) * 0.985));
       el.style.setProperty("--nav-scale", String(scale));
     }
   }, []);
