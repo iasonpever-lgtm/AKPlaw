@@ -22,27 +22,35 @@ export const metadata: Metadata = {
 // Left unset until the client supplies real photos for each card — the card
 // renders a soft brand-tinted placeholder in the meantime, never a stock
 // gavel/scales image (house style, see GeometricAccent).
-const PRACTICE_CARDS = [
+const PRACTICE_CARDS: Array<{
+  number: string;
+  title: string;
+  blurb: string;
+  href: string;
+  image?: string;
+  eyebrow?: string;
+  featured?: boolean;
+}> = [
   {
     number: "01",
     title: "Αστικό",
     blurb: "Διαζύγιο, διατροφή, επιμέλεια τέκνων και κληρονομικές υποθέσεις",
     href: "/oikogeneiako-klironomiko-dikaio",
-    image: "/images/practice/civil.jpg" as string | undefined,
+    image: "/images/practice/civil.jpg",
   },
   {
     number: "02",
     title: "Δίκαιο Ακινήτων",
     blurb: "Αγοραπωλησίες, έλεγχος τίτλων, μισθώσεις και ιδιοκτησιακές διαφορές",
     href: "/akinita",
-    image: "/images/practice/real-estate.jpg" as string | undefined,
+    image: "/images/practice/real-estate.jpg",
   },
   {
     number: "03",
     title: "Εταιρικό και Εμπορικό Δίκαιο",
     blurb: "Σύσταση εταιρειών, εμπορικές συμβάσεις, είσπραξη απαιτήσεων και εργασιακές σχέσεις",
     href: "/etairiko-emporiko-dikaio",
-    image: "/images/practice/corporate.jpg" as string | undefined,
+    image: "/images/practice/corporate.jpg",
   },
 ];
 // Golden Visa and Δίκαιο Αλλοδαπών cards removed from this homepage grid
