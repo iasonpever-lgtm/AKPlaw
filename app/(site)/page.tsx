@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Container from "@/components/Container";
 import { CardLink } from "@/components/Card";
 import CTASection from "@/components/CTASection";
-import GeometricAccent from "@/components/GeometricAccent";
+import { HeroQuickLink, CalculatorIcon, GuideIcon } from "@/components/HeroQuickLink";
+import ChatWidget from "@/components/ChatWidget";
 
 export const metadata: Metadata = {
   title: "Δικηγόρος · Διαμεσολαβήτρια, Αθήνα",
@@ -16,35 +18,37 @@ export const metadata: Metadata = {
   },
 };
 
+// `image`: public-folder path to a practice-area photo (e.g. "/images/practice/family.jpg").
+// Left unset until the client supplies real photos for each card — the card
+// renders a soft brand-tinted placeholder in the meantime, never a stock
+// gavel/scales image (house style, see GeometricAccent).
 const PRACTICE_CARDS = [
   {
-    title: "Οικογενειακό και Κληρονομικό Δίκαιο",
+    number: "01",
+    title: "Αστικό",
     blurb: "Διαζύγιο, διατροφή, επιμέλεια τέκνων και κληρονομικές υποθέσεις",
     href: "/oikogeneiako-klironomiko-dikaio",
+    image: "/images/practice/civil.jpg" as string | undefined,
   },
   {
+    number: "02",
     title: "Δίκαιο Ακινήτων",
     blurb: "Αγοραπωλησίες, έλεγχος τίτλων, μισθώσεις και ιδιοκτησιακές διαφορές",
     href: "/akinita",
+    image: "/images/practice/real-estate.jpg" as string | undefined,
   },
   {
-    title: "Golden Visa",
-    blurb: "Επενδυτικές άδειες διαμονής μέσω απόκτησης ακινήτου",
-    href: "/golden-visa",
-    eyebrow: "Επενδυτικές Άδειες",
-    featured: true,
-  },
-  {
+    number: "03",
     title: "Εταιρικό και Εμπορικό Δίκαιο",
     blurb: "Σύσταση εταιρειών, εμπορικές συμβάσεις, είσπραξη απαιτήσεων και εργασιακές σχέσεις",
     href: "/etairiko-emporiko-dikaio",
-  },
-  {
-    title: "Δίκαιο Αλλοδαπών",
-    blurb: "Άδειες διαμονής, ιθαγένεια, οικογενειακή επανένωση και άσυλο",
-    href: "/dikaio-allodapon",
+    image: "/images/practice/corporate.jpg" as string | undefined,
   },
 ];
+// Golden Visa and Δίκαιο Αλλοδαπών cards removed from this homepage grid
+// (2026-12-26 request) — both pages still exist and are still reachable
+// (Golden Visa via its own section/links, Δίκαιο Αλλοδαπών via its content
+// pages), just not featured here anymore.
 
 const MEDIATION_POINTS = [
   {
@@ -81,32 +85,65 @@ export default function HomePage() {
       */}
 
       <section className="relative overflow-hidden border-b border-accent-soft/50 bg-bg-alt">
-        <GeometricAccent className="pointer-events-none absolute -right-16 -top-16 h-80 w-80 sm:h-[28rem] sm:w-[28rem]" />
         <Container className="relative py-16 sm:py-24">
-          <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-wide text-accent">Δικηγόρος · Διαμεσολαβήτρια</p>
-            <h1 className="mt-3 text-4xl font-extrabold leading-tight text-ink sm:text-5xl">
-              Νομική καθοδήγηση με σαφήνεια σε κάθε στάδιο της υπόθεσής σας
-            </h1>
-            <p className="mt-5 text-lg text-ink-soft">
-              Παροχή δικηγορικών υπηρεσιών στην Αθήνα σε υποθέσεις ιδιωτικού δικαίου, με ιδιαίτερη έμφαση στο
-              οικογενειακό και κληρονομικό δίκαιο, στο δίκαιο ακινήτων, στις εταιρικές και εμπορικές υποθέσεις
-              και στο δίκαιο αλλοδαπών. Παρέχονται επίσης υπηρεσίες διαμεσολάβησης σε αστικές και εμπορικές
-              διαφορές.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/epikoinonia"
-                className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-surface hover:opacity-90"
-              >
-                Κλείστε Ραντεβού
-              </Link>
-              <Link
-                href="/sxetika"
-                className="rounded-full border border-accent px-6 py-3 text-sm font-semibold text-accent hover:bg-surface"
-              >
-                Μάθετε περισσότερα
-              </Link>
+          {/* Eyebrow + heading span the full text column on their own row,
+              so the quick-links cards below (row 2) can be top-aligned with
+              the paragraph rather than with this (variable-height) heading
+              block — see the row-2 grid's `lg:items-start` below
+              (2026-12-26 alignment request). */}
+          <div className="lg:grid lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-7">
+              <p className="text-sm font-bold uppercase tracking-wide text-accent">Δικηγόρος · Διαμεσολαβήτρια</p>
+              <h1 className="mt-3 text-4xl font-extrabold leading-tight text-ink sm:text-5xl">
+                Νομική καθοδήγηση με σαφήνεια σε κάθε στάδιο της υπόθεσής σας
+              </h1>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-8">
+            <div className="lg:col-span-7">
+              <p className="text-lg text-ink-soft">
+                Παροχή δικηγορικών υπηρεσιών στην Αθήνα σε υποθέσεις ιδιωτικού δικαίου, με ιδιαίτερη έμφαση στο
+                οικογενειακό και κληρονομικό δίκαιο, στο δίκαιο ακινήτων, στις εταιρικές και εμπορικές υποθέσεις
+                και στο δίκαιο αλλοδαπών. Παρέχονται επίσης υπηρεσίες διαμεσολάβησης σε αστικές και εμπορικές
+                διαφορές.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/epikoinonia"
+                  className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-surface hover:opacity-90"
+                >
+                  Κλείστε Ραντεβού
+                </Link>
+                <Link
+                  href="/epikoinonia"
+                  className="rounded-full border border-accent px-6 py-3 text-sm font-semibold text-accent hover:bg-surface"
+                >
+                  Μάθετε περισσότερα
+                </Link>
+              </div>
+            </div>
+            {/* Quick-links grid (2026-12-26 request) — replaces the previous
+                GeometricAccent decorative blob in this column. Two in-page
+                tools (cost calculator, legal guide) built from the peer
+                site's own structure but with AKP's own content/figures. The
+                two practice-area cards (Αστικό, Δίκαιο Ακινήτων) were
+                removed on request — the top nav already covers those. */}
+            <div className="lg:col-span-5">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                <HeroQuickLink
+                  href="/epikoinonia#ypologismos-kostous"
+                  icon={<CalculatorIcon />}
+                  title="Υπολογισμός Κόστους"
+                  blurb="Δείτε ένα ενδεικτικό εύρος αμοιβής για την υπόθεσή σας."
+                />
+                <HeroQuickLink
+                  href="/epikoinonia#nomikos-odigos"
+                  icon={<GuideIcon />}
+                  title="Νομικός Οδηγός"
+                  blurb="Απαντήστε σε ερωτήσεις και δείτε τα επόμενα βήματα."
+                />
+              </div>
             </div>
           </div>
         </Container>
@@ -129,6 +166,8 @@ export default function HomePage() {
                 blurb={card.blurb}
                 eyebrow={card.eyebrow}
                 featured={card.featured}
+                image={card.image}
+                number={card.number}
               />
             ))}
           </div>
@@ -173,7 +212,16 @@ export default function HomePage() {
       <section className="py-16 sm:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:items-start">
-            <div className="mx-auto aspect-square w-48 rounded-full bg-bg-alt sm:w-64 lg:mx-0" aria-hidden="true" />
+            <div className="relative mx-auto aspect-square w-48 shrink-0 overflow-hidden rounded-full ring-4 ring-accent-soft ring-offset-4 ring-offset-bg sm:w-64 lg:mx-0 lg:w-full lg:max-w-sm">
+              <Image
+                src="/images/about/portrait.jpg"
+                alt="Δικηγόρος · Διαμεσολαβήτρια, AKP Law"
+                fill
+                sizes="(min-width: 1024px) 33vw, 192px"
+                className="object-cover"
+                priority
+              />
+            </div>
             <div>
               <p className="text-sm font-bold uppercase tracking-wide text-accent">Σχετικά με εμένα</p>
               <h2 className="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">Η προσέγγισή μου</h2>
@@ -190,6 +238,8 @@ export default function HomePage() {
       <Container className="pb-20">
         <CTASection locale="el" />
       </Container>
+
+      <ChatWidget locale="el" appointmentHref="/epikoinonia#kleiste-rantevou" />
     </>
   );
 }

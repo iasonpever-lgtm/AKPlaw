@@ -15,6 +15,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        logo: ["var(--font-logo)", "serif"],
       },
       borderRadius: {
         card: "10px",

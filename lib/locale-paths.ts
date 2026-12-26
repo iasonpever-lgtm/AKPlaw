@@ -9,7 +9,8 @@ import { insightPosts } from "@/content/insights";
 
 const STATIC_PAIRS: [string, string][] = [
   ["/", "/en"],
-  ["/sxetika", "/en/about"],
+  // /sxetika ↔ /en/about removed (2026-12-26) — both now redirect to
+  // /epikoinonia / /en/contact, which is already paired below.
   ["/epikoinonia", "/en/contact"],
   ["/apporrito", "/en/privacy"],
   ["/nomika-nea", "/en/insights"],

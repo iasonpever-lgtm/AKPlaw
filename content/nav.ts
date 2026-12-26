@@ -13,13 +13,31 @@ export type NavItem = {
 // removed from the bar 2026-12-25 at the client's request — the standalone
 // /golden-visa and /en/golden-visa pages and their sub-pages still exist and
 // are still linked from the homepage practice-card grid, just not from this
-// nav). Eight items: Home, five practice groups, About Me, Contact. The
+// nav). Six items: Home, three practice groups, Mediation, Contact. The
 // locale switch renders as the last nav item (see Header.tsx), not as a
 // separate control.
+//
+// "Σχετικά με εμένα" / "About Me" removed as its own nav item (2026-12-26
+// request — it added no value as a standalone page). Its content was merged
+// into the Επικοινωνία / Contact page, above the contact form. /sxetika and
+// /en/about now just redirect there (see those pages' own files) so old
+// links/bookmarks keep working.
+//
+// "Δίκαιο Αλλοδαπών" / "Immigration Law" folded into "Αστικό" / "Civil Law"
+// as dropdown children (2026-12-26 request) — no longer a top-level item.
+// The /dikaio-allodapon and /en/immigration-law pages and their URLs are
+// unchanged, only the nav grouping moved; same for Golden Visa above.
 //
 // "&" convention — HEADER NAV ONLY: every "και" / "and" inside these
 // top-level labels and their dropdown children is written as "&". This is
 // scoped to the nav; prose everywhere else on the site keeps "και" / "and".
+//
+// EL/EN consistency — standing rule (2026-12-26): whenever a top-level label
+// (full or short) is renamed in one language, rename its counterpart in the
+// other language to match in meaning, not just translate literally. E.g. the
+// Greek short label "Αστικό" became the English short label "Civil" (full:
+// "Civil Law"), replacing the old literal pairing with "Family & Inheritance
+// Law". Keep EL/EN labels in semantic lockstep for every future rename.
 //
 // Dropdown parents are a real link (to the group's own overview page) plus a
 // separate caret toggle — there is no duplicate "Overview" link inside the
@@ -29,7 +47,7 @@ export const mainNav: NavItem[] = [
   { label: "Αρχική", href: "/" },
   {
     label: "Οικογενειακό & Κληρονομικό Δίκαιο",
-    short: "Οικογενειακό & Κληρονομικό",
+    short: "Αστικό",
     href: "/oikogeneiako-klironomiko-dikaio",
     children: [
       { label: "Διαζύγιο & διάσταση", href: "/oikogeneiako-klironomiko-dikaio/diazygio-diastasi" },
@@ -38,6 +56,9 @@ export const mainNav: NavItem[] = [
       { label: "Περιουσιακές σχέσεις συζύγων", href: "/oikogeneiako-klironomiko-dikaio/periousiakes-sxeseis-syzygon" },
       { label: "Κληρονομικές υποθέσεις", href: "/oikogeneiako-klironomiko-dikaio/klironomikes-ypotheseis" },
       { label: "Διαθήκες & αποδοχή κληρονομίας", href: "/oikogeneiako-klironomiko-dikaio/diathikes-apodoxi-klironomias" },
+      { label: "Έκδοση & ανανέωση αδειών διαμονής", href: "/dikaio-allodapon/ekdosi-ananeosi-adeion-diamonis" },
+      { label: "Απόκτηση ελληνικής ιθαγένειας", href: "/dikaio-allodapon/apoktisi-ellinikis-ithageneias" },
+      { label: "Οικογενειακή επανένωση", href: "/dikaio-allodapon/oikogeneiaki-epanenosi" },
     ],
   },
   {
@@ -63,16 +84,6 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    label: "Δίκαιο Αλλοδαπών",
-    short: "Αλλοδαπών",
-    href: "/dikaio-allodapon",
-    children: [
-      { label: "Έκδοση & ανανέωση αδειών διαμονής", href: "/dikaio-allodapon/ekdosi-ananeosi-adeion-diamonis" },
-      { label: "Απόκτηση ελληνικής ιθαγένειας", href: "/dikaio-allodapon/apoktisi-ellinikis-ithageneias" },
-      { label: "Οικογενειακή επανένωση", href: "/dikaio-allodapon/oikogeneiaki-epanenosi" },
-    ],
-  },
-  {
     label: "Διαμεσολάβηση",
     href: "/diamesolavisi",
     children: [
@@ -80,7 +91,6 @@ export const mainNav: NavItem[] = [
       { label: "Αστικές & Εμπορικές διαφορές", href: "/diamesolavisi/astikes-emporikes-diafores" },
     ],
   },
-  { label: "Σχετικά με εμένα", short: "Σχετικά", href: "/sxetika" },
   { label: "Επικοινωνία", href: "/epikoinonia" },
 ];
 
@@ -92,8 +102,8 @@ export const footerNav: NavChild[] = [
 export const mainNavEn: NavItem[] = [
   { label: "Home", href: "/en" },
   {
-    label: "Family & Inheritance Law",
-    short: "Family & Inheritance",
+    label: "Civil Law",
+    short: "Civil",
     href: "/en/family-inheritance-law",
     children: [
       { label: "Divorce & Separation", href: "/en/family-inheritance-law/divorce-separation" },
@@ -102,6 +112,9 @@ export const mainNavEn: NavItem[] = [
       { label: "Marital Property Relations", href: "/en/family-inheritance-law/marital-property-relations" },
       { label: "Inheritance Matters", href: "/en/family-inheritance-law/inheritance-matters" },
       { label: "Wills & Acceptance of Inheritance", href: "/en/family-inheritance-law/wills-acceptance-inheritance" },
+      { label: "Issuance & Renewal of Residence Permits", href: "/en/immigration-law/issuance-renewal-residence-permits" },
+      { label: "Acquisition of Greek Citizenship", href: "/en/immigration-law/acquisition-greek-citizenship" },
+      { label: "Family Reunification", href: "/en/immigration-law/family-reunification" },
     ],
   },
   {
@@ -127,16 +140,6 @@ export const mainNavEn: NavItem[] = [
     ],
   },
   {
-    label: "Immigration Law",
-    short: "Immigration",
-    href: "/en/immigration-law",
-    children: [
-      { label: "Issuance & Renewal of Residence Permits", href: "/en/immigration-law/issuance-renewal-residence-permits" },
-      { label: "Acquisition of Greek Citizenship", href: "/en/immigration-law/acquisition-greek-citizenship" },
-      { label: "Family Reunification", href: "/en/immigration-law/family-reunification" },
-    ],
-  },
-  {
     label: "Mediation",
     href: "/en/mediation",
     children: [
@@ -144,7 +147,6 @@ export const mainNavEn: NavItem[] = [
       { label: "Civil & Commercial Disputes", href: "/en/mediation/civil-commercial-disputes" },
     ],
   },
-  { label: "About Me", short: "About", href: "/en/about" },
   { label: "Contact", href: "/en/contact" },
 ];
 

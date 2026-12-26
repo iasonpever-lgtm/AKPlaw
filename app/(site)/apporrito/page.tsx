@@ -44,8 +44,8 @@ export default function PrivacyPage() {
             Έχετε δικαίωμα πρόσβασης, διόρθωσης, διαγραφής και περιορισμού της επεξεργασίας των δεδομένων σας,
             σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (ΓΚΠΔ/GDPR). Για την άσκηση των δικαιωμάτων σας,
             επικοινωνήστε στο{" "}
-            <a href="mailto:info@akplaw.gr" className="text-accent hover:underline">
-              info@akplaw.gr
+            <a href="mailto:info@akplegaloffice.com" className="text-accent hover:underline">
+              info@akplegaloffice.com
             </a>
             .
           </p>

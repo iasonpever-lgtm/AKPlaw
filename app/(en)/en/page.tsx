@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Container from "@/components/Container";
 import { CardLink } from "@/components/Card";
 import CTASection from "@/components/CTASection";
-import GeometricAccent from "@/components/GeometricAccent";
+import { HeroQuickLink, CalculatorIcon, GuideIcon } from "@/components/HeroQuickLink";
+import ChatWidget from "@/components/ChatWidget";
 
 export const metadata: Metadata = {
   title: "Advocate · Mediator, Athens",
@@ -16,33 +17,32 @@ export const metadata: Metadata = {
   },
 };
 
+// Kept in step with the Greek homepage's PRACTICE_CARDS (app/(site)/page.tsx)
+// per the EL/EN consistency rule in content/nav.ts: same three cards, same
+// order, same numbering, same image slots. Golden Visa and Immigration Law
+// cards removed from this grid 2026-12-26 — both pages still exist, just not
+// featured here. First card renamed to match the Greek "Αστικό" rename.
 const PRACTICE_CARDS = [
   {
-    title: "Family and Inheritance Law",
+    number: "01",
+    title: "Civil",
     blurb: "Divorce, maintenance, child custody and inheritance matters",
     href: "/en/family-inheritance-law",
+    image: "/images/practice/civil.jpg" as string | undefined,
   },
   {
+    number: "02",
     title: "Real Estate Law",
     blurb: "Sales, title searches, leases and ownership disputes",
     href: "/en/real-estate",
+    image: "/images/practice/real-estate.jpg" as string | undefined,
   },
   {
-    title: "Golden Visa",
-    blurb: "Investor residence permits through the acquisition of property",
-    href: "/en/golden-visa",
-    eyebrow: "Investor Permits",
-    featured: true,
-  },
-  {
+    number: "03",
     title: "Corporate and Commercial Law",
     blurb: "Company formation, commercial contracts, debt recovery and employment relations",
     href: "/en/corporate-commercial-law",
-  },
-  {
-    title: "Immigration Law",
-    blurb: "Residence permits, citizenship, family reunification and asylum",
-    href: "/en/immigration-law",
+    image: "/images/practice/corporate.jpg" as string | undefined,
   },
 ];
 
@@ -81,31 +81,63 @@ export default function HomePageEn() {
       */}
 
       <section className="relative overflow-hidden border-b border-accent-soft/50 bg-bg-alt">
-        <GeometricAccent className="pointer-events-none absolute -right-16 -top-16 h-80 w-80 sm:h-[28rem] sm:w-[28rem]" />
         <Container className="relative py-16 sm:py-24">
-          <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-wide text-accent">Advocate · Mediator</p>
-            <h1 className="mt-3 text-4xl font-extrabold leading-tight text-ink sm:text-5xl">
-              Legal guidance with clarity, at every stage of your case
-            </h1>
-            <p className="mt-5 text-lg text-ink-soft">
-              Legal services in Athens for private-law matters, with particular focus on family and inheritance
-              law, real estate law, corporate and commercial matters, and immigration law. Mediation services
-              are also available for civil and commercial disputes.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/en/contact"
-                className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-surface hover:opacity-90"
-              >
-                Book an Appointment
-              </Link>
-              <Link
-                href="/en/about"
-                className="rounded-full border border-accent px-6 py-3 text-sm font-semibold text-accent hover:bg-surface"
-              >
-                Learn more
-              </Link>
+          {/* Eyebrow + heading span the full text column on their own row,
+              so the quick-links cards below (row 2) can be top-aligned with
+              the paragraph rather than with this (variable-height) heading
+              block — see the row-2 grid's `lg:items-start` below
+              (2026-12-26 alignment request; kept in step with the Greek
+              homepage). */}
+          <div className="lg:grid lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-7">
+              <p className="text-sm font-bold uppercase tracking-wide text-accent">Advocate · Mediator</p>
+              <h1 className="mt-3 text-4xl font-extrabold leading-tight text-ink sm:text-5xl">
+                Legal guidance with clarity, at every stage of your case
+              </h1>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-8">
+            <div className="lg:col-span-7">
+              <p className="text-lg text-ink-soft">
+                Legal services in Athens for private-law matters, with particular focus on family and inheritance
+                law, real estate law, corporate and commercial matters, and immigration law. Mediation services
+                are also available for civil and commercial disputes.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/en/contact"
+                  className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-surface hover:opacity-90"
+                >
+                  Book an Appointment
+                </Link>
+                <Link
+                  href="/en/contact"
+                  className="rounded-full border border-accent px-6 py-3 text-sm font-semibold text-accent hover:bg-surface"
+                >
+                  Learn more
+                </Link>
+              </div>
+            </div>
+            {/* Quick-links grid (2026-12-26 request) — kept in step with the
+                Greek homepage; see content/nav.ts EL/EN consistency rule.
+                The two practice-area cards (Civil, Real Estate Law) were
+                removed on request — the top nav already covers those. */}
+            <div className="lg:col-span-5">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                <HeroQuickLink
+                  href="/en/contact#cost-calculator"
+                  icon={<CalculatorIcon />}
+                  title="Cost Calculator"
+                  blurb="See an estimated fee range for your case."
+                />
+                <HeroQuickLink
+                  href="/en/contact#legal-guide"
+                  icon={<GuideIcon />}
+                  title="Legal Guide"
+                  blurb="Answer a few questions and see your next steps."
+                />
+              </div>
             </div>
           </div>
         </Container>
@@ -126,8 +158,9 @@ export default function HomePageEn() {
                 href={card.href}
                 title={card.title}
                 blurb={card.blurb}
-                eyebrow={card.eyebrow}
-                featured={card.featured}
+                image={card.image}
+                number={card.number}
+                learnMoreLabel="LEARN MORE"
               />
             ))}
           </div>
@@ -188,6 +221,8 @@ export default function HomePageEn() {
       <Container className="pb-20">
         <CTASection locale="en" href="/en/contact" />
       </Container>
+
+      <ChatWidget locale="en" appointmentHref="/en/contact#book-appointment" />
     </>
   );
 }

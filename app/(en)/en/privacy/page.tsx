@@ -43,8 +43,8 @@ export default function PrivacyPageEn() {
             You have the right to access, correct, delete, and restrict the processing of your data, in
             accordance with the General Data Protection Regulation (GDPR). To exercise your rights, contact us
             at{" "}
-            <a href="mailto:info@akplaw.gr" className="text-accent hover:underline">
-              info@akplaw.gr
+            <a href="mailto:info@akplegaloffice.com" className="text-accent hover:underline">
+              info@akplegaloffice.com
             </a>
             .
           </p>

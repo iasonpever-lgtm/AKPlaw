@@ -92,12 +92,10 @@ export default function Header({
         <Logo homeHref={homeHref} />
 
         <nav aria-label={locale === "en" ? "Primary" : "Κύρια πλοήγηση"} className="hidden min-w-0 flex-1 lg:block">
-          {/* "Home" is dropped from the desktop bar — the logo is the home
-              link. It stays in the mobile menu below. */}
+          {/* "Αρχική" / "Home" is shown as its own first tab (2026-12-26
+              request), alongside the logo which also still links home. */}
           <ul ref={navRef} className="nav-gap flex flex-nowrap items-center justify-end">
-            {nav
-              .filter((item) => item.href !== homeHref)
-              .map((item, i) => (
+            {nav.map((item, i) => (
               <li
                 key={item.href}
                 className="relative shrink-0"

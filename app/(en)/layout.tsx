@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "../globals.css";
-import { bodyFont } from "@/lib/fonts";
+import { bodyFont, logoFont } from "@/lib/fonts";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { mainNavEn } from "@/content/nav";
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function EnglishSiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={bodyFont.variable}>
+    <html lang="en" className={`${bodyFont.variable} ${logoFont.variable}`}>
       <body className="min-h-screen bg-bg font-sans text-ink antialiased flex flex-col">
         <Header nav={mainNavEn} locale="en" homeHref="/en" contactHref="/en/contact" />
         <main id="main-content" className="flex-1">
