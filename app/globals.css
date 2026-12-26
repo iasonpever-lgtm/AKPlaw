@@ -3,26 +3,26 @@
 @tailwind utilities;
 
 /*
-  Single dark palette — the live site ships one theme, no light/dark toggle
-  (client decision, 2026-09 review round). The former light-mode tokens and
-  the prefers-color-scheme / [data-theme] override blocks were removed with
-  the ThemeToggle/ThemeScript components. The "Desert Rose" light values stay
-  valid for print/Word deliverables elsewhere in this project — that is a
-  separate concern from this codebase.
+  Single light palette — the live site ships one theme, no light/dark toggle.
+  Originally dark-only per the 2026-09 review round; switched back to light
+  on 2026-12-25 at the client's explicit request ("more light... not so
+  dark"). Kept here for reference since the direction has now flipped twice:
+  dark values were --bg:#23101a --bg-alt:#331828 --surface:#2c1421
+  --ink:#f4e6ea --ink-soft:#c9a1af --accent:#e6b39f --accent-soft:#d4a5a5.
 
-  Contrast: --ink (#f4e6ea) on --bg (#23101a) and on --surface (#2c1421)
-  clears WCAG AA for body text; --accent (#e6b39f) carries link/nav/CTA text
+  Contrast: --ink (#341a28) on --bg (#f7f1ec) and on --surface (#fdfaf7)
+  clears WCAG AA for body text; --accent (#86564a) carries link/nav/CTA text
   and clears AA on --bg, --bg-alt and --surface. --accent-soft (#d4a5a5) is
   decorative only (borders, tag fills) — never the sole carrier of text.
 */
 :root {
-  color-scheme: dark;
-  --bg: #23101a; /* page background */
-  --bg-alt: #331828; /* section bands, secondary panels */
-  --surface: #2c1421; /* cards, form fields */
-  --ink: #f4e6ea; /* primary text, headings */
-  --ink-soft: #c9a1af; /* secondary/muted text */
-  --accent: #e6b39f; /* links, CTAs, active states */
+  color-scheme: light;
+  --bg: #f7f1ec; /* page background */
+  --bg-alt: #ecdccc; /* section bands, secondary panels */
+  --surface: #fdfaf7; /* cards, form fields */
+  --ink: #341a28; /* primary text, headings */
+  --ink-soft: #7a5568; /* secondary/muted text */
+  --accent: #86564a; /* links, CTAs, active states */
   --accent-soft: #d4a5a5; /* borders, tag fills — decorative only, never sole carrier of text */
 
   /* Default for the header nav auto-fit (see lib/useFitNav.ts). The hook

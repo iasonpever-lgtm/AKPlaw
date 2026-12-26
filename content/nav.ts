@@ -9,10 +9,13 @@ export type NavItem = {
   children?: NavChild[];
 };
 
-// Authoritative top-level taxonomy (client review round, 2026-09). Nine items:
-// Home, six practice groups (Golden Visa is its own standalone group, not
-// nested under Real Estate), About Me, Contact. The locale switch renders as
-// the last nav item (see Header.tsx), not as a separate control.
+// Authoritative top-level taxonomy (client review round, 2026-09; Golden Visa
+// removed from the bar 2026-12-25 at the client's request — the standalone
+// /golden-visa and /en/golden-visa pages and their sub-pages still exist and
+// are still linked from the homepage practice-card grid, just not from this
+// nav). Eight items: Home, five practice groups, About Me, Contact. The
+// locale switch renders as the last nav item (see Header.tsx), not as a
+// separate control.
 //
 // "&" convention — HEADER NAV ONLY: every "και" / "and" inside these
 // top-level labels and their dropdown children is written as "&". This is
@@ -46,15 +49,6 @@ export const mainNav: NavItem[] = [
       { label: "Έλεγχος τίτλων & Κτηματολόγιο", href: "/akinita/elegxos-titlon-ktimatologio" },
       { label: "Μισθώσεις ακινήτων", href: "/akinita/misthoseis-akiniton" },
       { label: "Ιδιοκτησιακές διαφορές & οριζόντια ιδιοκτησία", href: "/akinita/idioktisiakes-diafores-orizontia-idioktisia" },
-    ],
-  },
-  {
-    label: "Golden Visa",
-    href: "/golden-visa",
-    children: [
-      { label: "Προϋποθέσεις & επενδυτικές επιλογές", href: "/golden-visa/proipotheseis-ependytikes-epiloges" },
-      { label: "Αγορά & νομικός έλεγχος ακινήτου", href: "/golden-visa/agora-nomikos-elegxos-akinitou" },
-      { label: "Υποβολή αίτησης & έκδοση άδειας", href: "/golden-visa/ypovoli-aitisis-ekdosi-adeias" },
     ],
   },
   {
@@ -119,15 +113,6 @@ export const mainNavEn: NavItem[] = [
       { label: "Title Searches & Land Registry", href: "/en/real-estate/title-searches-land-registry" },
       { label: "Property Leases", href: "/en/real-estate/property-leases" },
       { label: "Ownership Disputes & Horizontal Property", href: "/en/real-estate/ownership-disputes-horizontal-property" },
-    ],
-  },
-  {
-    label: "Golden Visa",
-    href: "/en/golden-visa",
-    children: [
-      { label: "Requirements & Investment Options", href: "/en/golden-visa/requirements-investment-options" },
-      { label: "Property Purchase & Legal Due Diligence", href: "/en/golden-visa/property-purchase-legal-due-diligence" },
-      { label: "Application Submission & Permit Issuance", href: "/en/golden-visa/application-submission-permit-issuance" },
     ],
   },
   {
