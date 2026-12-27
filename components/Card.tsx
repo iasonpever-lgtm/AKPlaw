@@ -32,7 +32,7 @@ export function CardLink({
         featured ? "border-accent ring-1 ring-accent" : "border-accent-soft/60"
       }`}
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-bg-alt">
+      <div className="relative h-40 w-full overflow-hidden bg-bg-alt sm:h-48">
         {image ? (
           <Image
             src={image}

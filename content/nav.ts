@@ -39,14 +39,30 @@ export type NavItem = {
 // "Civil Law"), replacing the old literal pairing with "Family & Inheritance
 // Law". Keep EL/EN labels in semantic lockstep for every future rename.
 //
+// FOLLOW-UP (2026-12-27): the full Greek label here still read "Οικογενειακό
+// & Κληρονομικό Δίκαιο" after the rename above — only the short label and the
+// English full label had been updated, so clicking "Αστικό" opened a page
+// headed "Family & Inheritance Law" in English but still "Οικογενειακό &
+// Κληρονομικό Δίκαιο" in Greek (caught by the client). Fixed: the Greek full
+// label here, and the pillar's title/titleEn/seoTitle(En)/tagline(En)/intro
+// opening line in content/practice-areas/family-inheritance.ts, now all say
+// "Αστικό Δίκαιο" / "Civil Law" in both languages. The sub-page slugs/URLs
+// and the file name (family-inheritance.ts) were deliberately left as-is.
+//
 // Dropdown parents are a real link (to the group's own overview page) plus a
 // separate caret toggle — there is no duplicate "Overview" link inside the
 // dropdown panel.
+//
+// "Blog" added to the main bar, immediately before Επικοινωνία / Contact
+// (2026-12-27 request). It links to the pre-existing "Νομικά Νέα" / "Legal
+// Insights" article system (content/insights.ts), which until now was only
+// reachable from the footer — the footer links stay as-is for anyone used to
+// finding it there. No dropdown children: it's a single index page.
 
 export const mainNav: NavItem[] = [
   { label: "Αρχική", href: "/" },
   {
-    label: "Οικογενειακό & Κληρονομικό Δίκαιο",
+    label: "Αστικό Δίκαιο",
     short: "Αστικό",
     href: "/oikogeneiako-klironomiko-dikaio",
     children: [
@@ -91,6 +107,7 @@ export const mainNav: NavItem[] = [
       { label: "Αστικές & Εμπορικές διαφορές", href: "/diamesolavisi/astikes-emporikes-diafores" },
     ],
   },
+  { label: "Blog", href: "/nomika-nea" },
   { label: "Επικοινωνία", href: "/epikoinonia" },
 ];
 
@@ -147,6 +164,7 @@ export const mainNavEn: NavItem[] = [
       { label: "Civil & Commercial Disputes", href: "/en/mediation/civil-commercial-disputes" },
     ],
   },
+  { label: "Blog", href: "/en/insights" },
   { label: "Contact", href: "/en/contact" },
 ];
 

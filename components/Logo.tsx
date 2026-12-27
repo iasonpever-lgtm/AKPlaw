@@ -15,6 +15,23 @@ import Link from "next/link";
 // spelling, English tagline) on both the Greek and English site, never
 // translated — flag if the name should actually show in Greek script
 // (Άννα Κουρουπάκη) on the Greek pages instead.
+// Compact monogram derived from the wordmark above, for spots too small for
+// the full three-line lockup (e.g. a blog-card byline badge next to the
+// author/category line). A rounded-square badge (wider feel than a tight
+// circle) filled with the same accent gradient, solid cream lettering for
+// strong contrast — a bolder, more poster-like treatment than the pale
+// outlined circle this replaced.
+export function LogoMark({ className = "h-10 w-10" }: { className?: string }) {
+  return (
+    <span
+      className={`flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-soft via-accent to-ink font-logo font-bold text-surface shadow-sm ${className}`}
+      aria-hidden="true"
+    >
+      <span className="text-[0.62em] leading-none tracking-wide">AKP</span>
+    </span>
+  );
+}
+
 export default function Logo({ homeHref = "/" }: { homeHref?: string }) {
   return (
     <Link

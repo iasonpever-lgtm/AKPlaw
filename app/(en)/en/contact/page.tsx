@@ -7,6 +7,7 @@ import CostCalculator from "@/components/CostCalculator";
 import LegalGuide from "@/components/LegalGuide";
 import OfficeLocation from "@/components/OfficeLocation";
 import ChatWidget from "@/components/ChatWidget";
+import HowWeWork from "@/components/HowWeWork";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -65,25 +66,7 @@ export default function ContactPageEn() {
             <p className="mt-3 text-sm text-ink-soft">Greek, English.</p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-bold text-ink">How we work together</h2>
-            <div className="mt-3 space-y-4 text-sm text-ink-soft">
-              <p>
-                The first contact is usually an initial meeting — in person or remote, depending on your
-                preference — where we discuss your matter, I explain the process that the specific case will
-                follow, and what you need to know for the next steps.
-              </p>
-              <p>
-                Throughout a case, communication stays clear about where things stand, the options you have, and
-                what to expect next. The aim is for you to feel informed about your matter at every stage, not
-                just at the end of it.
-              </p>
-              <p>
-                As an accredited mediator, when a matter is suited to mediation rather than the court route, we
-                will discuss it as an alternative option — always with you deciding which route to take.
-              </p>
-            </div>
-          </section>
+          <HowWeWork locale="en" />
         </div>
       </div>
 
@@ -130,7 +113,18 @@ export default function ContactPageEn() {
                 </div>
                 <div>
                   <dt className="font-semibold text-ink-soft">Office Address</dt>
-                  <dd>Aeroporon, Palaio Faliro, Athens, Greece</dd>
+                  <dd>
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        "Aeroporon, Palaio Faliro, Athens, Greece"
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent hover:underline"
+                    >
+                      Aeroporon, Palaio Faliro, Athens, Greece
+                    </a>
+                  </dd>
                 </div>
                 <div>
                   <dt className="font-semibold text-ink-soft">Opening Hours</dt>

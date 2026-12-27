@@ -41,6 +41,8 @@ export type SubPage = {
   /** One-line description used on the pillar landing page's card grid. */
   cardBlurb: string;
   cardBlurbEn?: string;
+  /** Card image path (e.g. "/images/practice/divorce-separation.jpg"). Same photo for both locales. */
+  image?: string;
   /** Plain-language orienting paragraph(s) — who this page is for. */
   intro: string[];
   introEn?: string[];

@@ -24,6 +24,8 @@ export type MediationSubPage = {
   metaDescriptionEn?: string;
   cardBlurb: string;
   cardBlurbEn?: string;
+  /** Card image path (e.g. "/images/practice/mediation-process.jpg"). Same photo for both locales. */
+  image?: string;
   intro: string[];
   introEn?: string[];
   /** Heading for the bulleted list block (defaults differ per page). */
@@ -89,6 +91,7 @@ export const mediationSubPages: MediationSubPage[] = [
       "How a mediation unfolds: from the initial information session, through the sessions, to reaching an agreement. Core principles: neutrality, confidentiality, voluntary participation.",
     cardBlurb: "Τα στάδια μιας διαμεσολάβησης και οι αρχές που τη διέπουν.",
     cardBlurbEn: "The stages of a mediation and the principles that govern it.",
+    image: "/images/practice/mediation-process.jpg",
     intro: [
       "Η διαμεσολάβηση είναι μια οργανωμένη διαδικασία με σαφή στάδια. Δεν αντικαθιστά τη δικαστική προστασία, αλλά προσφέρει στα μέρη τη δυνατότητα να αναζητήσουν μια λύση με δικούς τους όρους, πριν ή παράλληλα με μια δικαστική διαδικασία.",
     ],
@@ -125,6 +128,7 @@ export const mediationSubPages: MediationSubPage[] = [
       "Mediation for disputes over contracts and payments, neighbour relations, and disputes among condominium co-owners — an alternative to litigation.",
     cardBlurb: "Διαφορές από συμβάσεις, πληρωμές, γειτονικές σχέσεις και πολυκατοικίες.",
     cardBlurbEn: "Disputes over contracts, payments, neighbours and condominiums.",
+    image: "/images/practice/civil-commercial-disputes-mediation.jpg",
     intro: [
       "Πολλές διαφορές μεταξύ επιχειρήσεων, συνεργατών ή γειτόνων δεν χρειάζεται να καταλήξουν σε πολυετή δικαστική αντιδικία. Η διαμεσολάβηση προσφέρει έναν χώρο όπου τα μέρη μπορούν να συζητήσουν το πρόβλημα με τη βοήθεια ενός ουδέτερου τρίτου και να αναζητήσουν μια λύση που εξυπηρετεί και τις δύο πλευρές, ιδίως όταν υπάρχει συμφέρον να διατηρηθεί η μεταξύ τους σχέση.",
     ],

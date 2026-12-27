@@ -31,7 +31,7 @@ export default function MediationLandingPageEn() {
         <h2 className="text-2xl font-extrabold text-ink">In this section</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {mediationSubPages.map((sub) => (
-            <CardLink key={sub.slug} href={`/en/mediation/${sub.slugEn}`} title={sub.titleEn!} blurb={sub.cardBlurbEn!} />
+            <CardLink key={sub.slug} href={`/en/mediation/${sub.slugEn}`} title={sub.titleEn!} blurb={sub.cardBlurbEn!} image={sub.image} />
           ))}
         </div>
 

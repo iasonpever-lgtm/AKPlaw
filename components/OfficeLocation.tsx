@@ -49,9 +49,11 @@ export default function OfficeLocation({ locale = "el" }: { locale?: Locale }) {
           <p className="text-xs font-bold uppercase tracking-wide text-surface/80">{t.eyebrow}</p>
           <h2 className="mt-2 text-2xl font-extrabold text-surface sm:text-3xl">{t.title}</h2>
           <address className="mt-6 space-y-0.5 text-base not-italic text-surface">
-            {t.addressLines.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
+            <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              {t.addressLines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </a>
           </address>
           <div className="mt-4 space-y-1 text-sm text-surface/90">
             <a href={`tel:${PHONE_HREF}`} className="block w-fit hover:underline">

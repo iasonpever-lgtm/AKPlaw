@@ -35,7 +35,7 @@ export default function PillarPage({ params }: { params: { pillar: string } }) {
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
         {pillar.subPages.map((sub) => (
-          <CardLink key={sub.slug} href={`/${pillar.slug}/${sub.slug}`} title={sub.title} blurb={sub.cardBlurb} />
+          <CardLink key={sub.slug} href={`/${pillar.slug}/${sub.slug}`} title={sub.title} blurb={sub.cardBlurb} image={sub.image} />
         ))}
       </div>
 

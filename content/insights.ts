@@ -23,9 +23,26 @@ export type InsightPost = {
   excerptEn?: string;
   body: string[];
   bodyEn?: string[];
+  /** Optional card/hero photo, e.g. "/images/practice/company-formation.jpg". */
+  image?: string;
+  /** Practice-area label shown on the card byline, e.g. "Οικογενειακό Δίκαιο". */
+  category: string;
+  categoryEn?: string;
+  /** Short keyword list, rendered as "#hashtag" pills on the card. */
+  tags: string[];
+  tagsEn?: string[];
   relatedHref?: { label: string; href: string };
   relatedHrefEn?: { label: string; href: string };
 };
+
+const WORDS_PER_MINUTE = 200;
+
+/** Estimated reading time in whole minutes (minimum 1), from the post body. */
+export function getReadingTimeMinutes(post: InsightPost, locale: "el" | "en" = "el") {
+  const body = locale === "en" ? post.bodyEn ?? post.body : post.body;
+  const wordCount = body.join(" ").trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(wordCount / WORDS_PER_MINUTE));
+}
 
 export const insightPosts: InsightPost[] = [
   {
@@ -40,6 +57,11 @@ export const insightPosts: InsightPost[] = [
     metaDescriptionEn:
       "How consensual divorce works in Greece: requirements, the role of the written agreement on children, and the two available routes — notarial and digital.",
     publishedAt: "2026-02-10",
+    image: "/images/insights/consensual-divorce-agreement.png",
+    category: "Οικογενειακό Δίκαιο",
+    categoryEn: "Family Law",
+    tags: ["Διαζύγιο", "Συναινετικό Διαζύγιο", "Οικογενειακό Δίκαιο"],
+    tagsEn: ["Divorce", "Consensual Divorce", "Family Law"],
     excerpt:
       "Όταν οι δύο σύζυγοι συμφωνούν στη λύση του γάμου, το συναινετικό διαζύγιο είναι συνήθως η πιο απλή οδός. Δείτε πώς λειτουργεί η διαδικασία και τι χρειάζεται να έχετε έτοιμο.",
     excerptEn:
@@ -71,6 +93,11 @@ export const insightPosts: InsightPost[] = [
     metaDescriptionEn:
       "What parental responsibility and custody are, how they differ, and how they can be arranged — by agreement between parents or, absent agreement, by court decision.",
     publishedAt: "2026-01-22",
+    image: "/images/insights/child-custody-illustration.png",
+    category: "Οικογενειακό Δίκαιο",
+    categoryEn: "Family Law",
+    tags: ["Επιμέλεια Τέκνων", "Γονική Μέριμνα", "Οικογενειακό Δίκαιο"],
+    tagsEn: ["Child Custody", "Parental Responsibility", "Family Law"],
     excerpt:
       "Η γονική μέριμνα και η επιμέλεια είναι δύο ξεχωριστές έννοιες που συχνά συγχέονται. Δείτε τη διαφορά τους και τους τρόπους με τους οποίους ρυθμίζονται μετά από χωρισμό ή διαζύγιο.",
     excerptEn:
@@ -89,6 +116,48 @@ export const insightPosts: InsightPost[] = [
     ],
     relatedHref: { label: "Επιμέλεια & Επικοινωνία Τέκνων", href: "/oikogeneiako-klironomiko-dikaio/epimeleia-epikoinonia-teknon" },
     relatedHrefEn: { label: "Child Custody & Contact", href: "/en/family-inheritance-law/child-custody-contact" },
+  },
+  {
+    slug: "astiki-etaireia-systasi-leitourgia-efthini-etairon",
+    slugEn: "civil-partnership-formation-operation-liability",
+    title: "Τι Είναι η Αστική Εταιρεία: Σύσταση, Λειτουργία και Ευθύνη των Εταίρων",
+    titleEn: "What Is a Civil Partnership: Formation, Operation and Partner Liability",
+    seoTitle: "Αστική Εταιρεία: Σύσταση, Λειτουργία & Ευθύνη Εταίρων | Άρθρα 741-784 ΑΚ",
+    seoTitleEn: "Civil Partnership: Formation, Operation & Partner Liability | Greek Law",
+    metaDescription:
+      "Τι είναι η αστική εταιρεία, πώς συστήνεται, πότε αποκτά νομική προσωπικότητα μέσω Γ.Ε.ΜΗ. και πώς ευθύνονται οι εταίροι για τα χρέη της — με βάση τα άρθρα 741-784 του Αστικού Κώδικα.",
+    metaDescriptionEn:
+      "What a civil partnership is, how it is formed, when it acquires legal personality through GEMI, and how partners are liable for its debts — based on Articles 741-784 of the Greek Civil Code.",
+    publishedAt: "2026-12-27",
+    image: "/images/insights/civil-partnership-formation.png",
+    category: "Εταιρικό Δίκαιο",
+    categoryEn: "Corporate Law",
+    tags: ["Αστική Εταιρεία", "Σύσταση Εταιρείας", "Εταιρικό Δίκαιο"],
+    tagsEn: ["Civil Partnership", "Company Formation", "Corporate Law"],
+    excerpt:
+      "Η αστική εταιρεία είναι η πιο ευέλικτη μορφή συνεργασίας στο ελληνικό δίκαιο — αλλά η ευθύνη των εταίρων αλλάζει ριζικά ανάλογα με το αν η εταιρεία αποκτήσει νομική προσωπικότητα. Δείτε τι προβλέπει ο Αστικός Κώδικας.",
+    excerptEn:
+      "A civil partnership is the most flexible form of collaboration under Greek law — but partner liability changes radically depending on whether it acquires legal personality. Here's what the Civil Code provides.",
+    body: [
+      "Η αστική εταιρεία αποτελεί τη βασική, πιο ευέλικτη μορφή εταιρικής συνεργασίας στο ελληνικό δίκαιο, ρυθμισμένη από τα άρθρα 741 έως 784 του Αστικού Κώδικα. Πρόκειται για σύμβαση με την οποία δύο ή περισσότερα πρόσωπα αναλαμβάνουν να επιδιώξουν από κοινού έναν κοινό σκοπό, οικονομικό ή όχι, με αμοιβαίες εισφορές. Σε αντίθεση με τις εμπορικές εταιρείες (ΟΕ, ΕΕ, ΙΚΕ, ΑΕ), η αστική εταιρεία δεν ασκεί κατ' ανάγκη εμπορική δραστηριότητα και χρησιμοποιείται συχνά από ελεύθερους επαγγελματίες, όπως δικηγόρους ή μηχανικούς, που συνεργάζονται υπό κοινή στέγη.",
+      "Η σύσταση αστικής εταιρείας δεν απαιτεί, καταρχήν, ιδιαίτερο τύπο — μπορεί να προκύψει ακόμη και από την πρακτική συμπεριφορά των μερών. Στην πράξη, όμως, συντάσσεται σχεδόν πάντα έγγραφο καταστατικό, το οποίο καθορίζει την επωνυμία, την έδρα, τον σκοπό, τη διάρκεια, τις εισφορές κάθε εταίρου και τον τρόπο διαχείρισης. Αν η εταιρεία επιδιώκει οικονομικό σκοπό και το καταστατικό καταχωριστεί στο Γενικό Εμπορικό Μητρώο (Γ.Ε.ΜΗ.), αποκτά νομική προσωπικότητα (άρθρο 784 ΑΚ) — ένα βήμα που αλλάζει ουσιωδώς το καθεστώς ευθύνης των εταίρων, όπως εξηγείται παρακάτω.",
+      "Δεν προβλέπεται ελάχιστο κεφάλαιο για την αστική εταιρεία. Η εισφορά κάθε εταίρου μπορεί να συνίσταται σε χρήμα, σε περιουσιακά στοιχεία, στην παραχώρηση της χρήσης ενός πράγματος ή ακόμη και σε προσωπική εργασία. Το ποσοστό συμμετοχής στα κέρδη και τις ζημίες προσδιορίζεται στο καταστατικό· αν δεν υπάρχει ρητή συμφωνία, τεκμαίρεται ότι τα μερίδια είναι ίσα, ανεξαρτήτως της αξίας της κάθε εισφοράς.",
+      "Όσον αφορά τη διαχείριση, ο βασικός κανόνας του Αστικού Κώδικα (άρθρα 748 επ.) είναι ότι όλοι οι εταίροι διαχειρίζονται από κοινού τις υποθέσεις της εταιρείας, με ομοφωνία για κάθε πράξη. Το καταστατικό μπορεί ωστόσο να αναθέσει τη διαχείριση σε έναν ή περισσότερους εταίρους, να προβλέψει απόφαση κατά πλειοψηφία ή να θέσει όρους έγκρισης για ορισμένες πράξεις. Κάθε εταίρος διατηρεί πάντως δικαίωμα ενημέρωσης και ελέγχου των βιβλίων της εταιρείας — δικαίωμα που δεν μπορεί να αποκλειστεί με αντίθετη συμφωνία.",
+      "Το σημείο που απαιτεί ιδιαίτερη προσοχή είναι η ευθύνη των εταίρων για τα χρέη της εταιρείας, η οποία διαφέρει ανάλογα με το αν η εταιρεία έχει αποκτήσει νομική προσωπικότητα. Όσο δεν την έχει αποκτήσει, κάθε εταίρος ευθύνεται προσωπικά απέναντι στους τρίτους δανειστές, κατ' αναλογία του μεριδίου συμμετοχής του (άρθρο 759 ΑΚ). Από τη στιγμή όμως που η εταιρεία αποκτά νομική προσωπικότητα μέσω καταχώρισης στο Γ.Ε.ΜΗ., εφαρμόζονται αναλογικά οι διατάξεις για την ομόρρυθμη εταιρεία (άρθρο 784 ΑΚ σε συνδυασμό με τα άρθρα 249 και 270 του Ν.4072/2012): η ευθύνη των εταίρων γίνεται απεριόριστη και εις ολόκληρον, πέραν της ευθύνης της ίδιας της εταιρείας ως αυτοτελούς νομικού προσώπου. Η επιλογή απόκτησης ή μη νομικής προσωπικότητας είναι, συνεπώς, μια απόφαση με ουσιαστικές συνέπειες που αξίζει να σταθμίζεται εκ των προτέρων.",
+      "Η αστική εταιρεία λύεται με τη λήξη του συμφωνηθέντος χρόνου διάρκειάς της, με την επίτευξη ή την οριστική αδυναμία επίτευξης του σκοπού της, καθώς και σε περιπτώσεις όπως ο θάνατος, η πτώχευση ή η θέση σε δικαστική συμπαράσταση ενός εταίρου — εκτός αν έχει προβλεφθεί διαφορετικά στο καταστατικό, οπότε η εταιρεία μπορεί να συνεχίσει με τους υπόλοιπους εταίρους ή τους κληρονόμους. Προβλέπεται επίσης δυνατότητα καταγγελίας για σπουδαίο λόγο, ακόμη και πριν τη λήξη της συμφωνημένης διάρκειας. Μετά τη λύση ακολουθεί η εκκαθάριση, κατά την οποία εξοφλούνται πρώτα οι υποχρεώσεις προς τρίτους, επιστρέφονται οι εισφορές στους εταίρους και τυχόν πλεόνασμα διανέμεται ανάλογα με το ποσοστό συμμετοχής στα κέρδη.",
+      "Η επιλογή της αστικής εταιρείας έναντι μιας εμπορικής εταιρικής μορφής εξαρτάται από τον σκοπό της συνεργασίας, τον αριθμό και το προφίλ των εταίρων, καθώς και από το πόσο σημαντική είναι η περιορισμένη ευθύνη για τη συγκεκριμένη δραστηριότητα. Η σύνταξη ενός σαφούς καταστατικού εξαρχής — με ρητές προβλέψεις για τη διαχείριση, την είσοδο ή αποχώρηση εταίρων και τη διανομή κερδών — αποτρέπει πολλές από τις διαφορές που προκύπτουν αργότερα μεταξύ συνεργατών.",
+    ],
+    bodyEn: [
+      "A civil partnership is the basic, most flexible form of partnership under Greek law, governed by Articles 741 to 784 of the Civil Code. It is a contract by which two or more persons undertake to jointly pursue a common purpose, whether economic or not, through mutual contributions. Unlike commercial companies (general and limited partnerships, private companies, or societes anonymes), a civil partnership does not necessarily carry out commercial activity, and is often used by professionals such as lawyers or engineers who practise together under one roof.",
+      "Forming a civil partnership does not, in principle, require any particular form — it can even arise from the parties' conduct. In practice, however, a written agreement is almost always drawn up, setting out the name, seat, purpose, duration, each partner's contribution, and how the partnership is managed. If the partnership pursues an economic purpose and the agreement is registered with the General Commercial Registry (GEMI), it acquires legal personality (Article 784 of the Civil Code) — a step that materially changes the partners' liability, as explained below.",
+      "There is no minimum capital requirement for a civil partnership. A partner's contribution can take the form of money, assets, the use of property, or even personal work. Each partner's share of profits and losses is set out in the agreement; absent an express agreement, shares are presumed equal, regardless of the value of each contribution.",
+      "As for management, the Civil Code's default rule (Articles 748 et seq.) is that all partners jointly manage the partnership's affairs, with unanimous consent required for each act. The agreement can, however, assign management to one or more partners, provide for majority decisions, or set approval requirements for certain acts. Every partner nonetheless retains the right to information and to inspect the partnership's books — a right that cannot be excluded by agreement.",
+      "The point that calls for particular attention is partners' liability for the partnership's debts, which differs depending on whether the partnership has acquired legal personality. As long as it has not, each partner is personally liable to third-party creditors in proportion to their share (Article 759 of the Civil Code). Once the partnership acquires legal personality through GEMI registration, however, the provisions on general partnerships apply by analogy (Article 784 of the Civil Code together with Articles 249 and 270 of Law 4072/2012): the partners' liability becomes unlimited and joint and several, in addition to the liability of the partnership itself as a separate legal person. Whether or not to acquire legal personality is, therefore, a decision with substantive consequences worth weighing in advance.",
+      "A civil partnership is dissolved on the expiry of its agreed term, on achieving or on the definitive impossibility of achieving its purpose, and in cases such as the death, bankruptcy, or placement under judicial assistance of a partner — unless the agreement provides otherwise, in which case the partnership may continue with the remaining partners or their heirs. Termination for good cause is also available, even before the agreed term expires. Dissolution is followed by liquidation, during which obligations to third parties are settled first, contributions are returned to the partners, and any surplus is distributed according to each partner's share of profits.",
+      "Choosing a civil partnership over a commercial company form depends on the purpose of the collaboration, the number and profile of the partners, and how important limited liability is for the activity in question. Drafting a clear agreement from the outset — with explicit provisions on management, partners joining or leaving, and profit distribution — prevents many of the disputes that later arise between collaborators.",
+    ],
+    relatedHref: { label: "Σύσταση & Λειτουργία Εταιρειών", href: "/etairiko-emporiko-dikaio/sistasi-leitourgia-etairion" },
+    relatedHrefEn: { label: "Company Formation & Operation", href: "/en/corporate-commercial-law/company-formation-operation" },
   },
 ];
 

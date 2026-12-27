@@ -43,6 +43,7 @@ export const realEstate: Pillar = {
         "Drafting the preliminary and sale-purchase contracts, full property legal due diligence, attending the notarial signing, registration, parental gift and donation of property.",
       cardBlurb: "Νομικός έλεγχος, σύνταξη συμβολαίου και ολοκλήρωση της μεταβίβασης.",
       cardBlurbEn: "Legal due diligence, contract drafting and completing the transfer.",
+      image: "/images/practice/property-sales-transfers.jpg",
       intro: [
         "Απευθύνεται σε όποιον αγοράζει, πωλεί ή μεταβιβάζει ακίνητο και χρειάζεται νομική κάλυψη σε όλα τα στάδια — από τον έλεγχο πριν δεσμευτεί, μέχρι την υπογραφή του συμβολαίου και τη μεταγραφή του. Ο έλεγχος τίτλων είναι το στάδιο που προστατεύει περισσότερο τον αγοραστή και δεν θα πρέπει ποτέ να παραλείπεται.",
       ],
@@ -94,6 +95,7 @@ export const realEstate: Pillar = {
         "Twenty-year title search, checking the cadastral folio and diagram, correcting an \"unknown owner\" entry, declaring property during a cadastral survey, correcting a manifest error, lifting a mortgage prenotation.",
       cardBlurb: "Έρευνα τίτλων, διορθώσεις κτηματολογικών εγγραφών και άρση βαρών.",
       cardBlurbEn: "Title searches, cadastral entry corrections and lifting encumbrances.",
+      image: "/images/practice/title-land-registry.jpg",
       intro: [
         "Η σελίδα αυτή αφορά την έρευνα των τίτλων ενός ακινήτου και τη διαχείριση ζητημάτων που προκύπτουν από τις κτηματολογικές εγγραφές — λανθασμένα στοιχεία, εγγραφή ως «άγνωστος ιδιοκτήτης», ή ανάγκη δήλωσης ακινήτου κατά την κτηματογράφηση μιας περιοχής. Αρκετές από αυτές τις διορθώσεις γίνονται με απευθείας αίτηση στο Κτηματολογικό Γραφείο, χωρίς δικαστική διαδικασία.",
       ],
@@ -143,6 +145,7 @@ export const realEstate: Pillar = {
         "Drafting and negotiating residential and commercial leases, orders and actions for restitution of leased premises, interim relief and use-and-occupation compensation claims.",
       cardBlurb: "Σύνταξη μισθωτηρίων και δικαστική απόδοση μισθίου.",
       cardBlurbEn: "Drafting leases and recovering leased premises through the courts.",
+      image: "/images/practice/property-leases.jpg",
       intro: [
         "Καλύπτει τη σύνταξη και τη διαπραγμάτευση μισθωτηρίων για κατοικίες και επαγγελματικά ακίνητα, καθώς και τις περιπτώσεις όπου χρειάζεται δικαστική παρέμβαση για την απόδοση ενός μισθίου ή την είσπραξη οφειλόμενων μισθωμάτων.",
       ],
@@ -189,6 +192,7 @@ export const realEstate: Pillar = {
         "Actions to recover or declare ownership, protection of possession, adverse possession, judicial partition, setting up horizontal property and condominium regulations.",
       cardBlurb: "Αμφισβητούμενη κυριότητα, νομή, χρησικτησία και ζητήματα πολυκατοικίας.",
       cardBlurbEn: "Disputed ownership, possession, adverse possession and condominium matters.",
+      image: "/images/practice/ownership-disputes.jpg",
       intro: [
         "Η σελίδα αυτή αφορά διαφορές γύρω από την κυριότητα ή τη νομή ενός ακινήτου, καθώς και τη σύσταση και λειτουργία οριζόντιας ιδιοκτησίας σε πολυκατοικίες. Οι ιδιοκτησιακές διαφορές κρίνονται κατά κύριο λόγο δικαστικά, καθώς εμπλέκουν αντικρουόμενα δικαιώματα μεταξύ μερών.",
       ],

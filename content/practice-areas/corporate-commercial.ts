@@ -40,6 +40,7 @@ export const corporateCommercial: Pillar = {
         "Setting up an IKE via e-ΥΜΣ with a standard or bespoke charter, single-member IKE, starting a sole proprietorship, amending articles, minutes, company dissolution and liquidation.",
       cardBlurb: "Σύσταση, τροποποίηση, διοίκηση και λύση εταιρειών.",
       cardBlurbEn: "Forming, amending, governing and dissolving companies.",
+      image: "/images/practice/company-formation.jpg",
       intro: [
         "Απευθύνεται σε όποιον ξεκινά νέα επιχειρηματική δραστηριότητα ή χρειάζεται νομική υποστήριξη στη λειτουργία υφιστάμενης εταιρείας — από την επιλογή εταιρικού τύπου και τη σύσταση, μέχρι τις καταστατικές τροποποιήσεις και, όταν χρειαστεί, τη λύση και εκκαθάριση.",
       ],
@@ -89,6 +90,7 @@ export const corporateCommercial: Pillar = {
         "Drafting supply, distribution and SLA-backed services contracts, NDAs, commercial leases and non-compete covenants.",
       cardBlurb: "Εμπορικές συμβάσεις, NDA και ρήτρες μη ανταγωνισμού.",
       cardBlurbEn: "Commercial contracts, NDAs and non-compete covenants.",
+      image: "/images/practice/commercial-contracts.jpg",
       intro: [
         "Απευθύνεται σε επιχειρήσεις που χρειάζονται σύνταξη ή έλεγχο συμβάσεων με προμηθευτές, διανομείς, πελάτες ή συνεργάτες, ώστε οι εμπορικές τους σχέσεις να είναι εξαρχής σαφείς και νομικά ασφαλείς.",
       ],
@@ -133,6 +135,7 @@ export const corporateCommercial: Pillar = {
         "Payment orders based on invoices, cheques or bills of exchange, actions concerning general meeting resolutions, director liability, exclusion of a partner, unfair competition and trade-secret protection.",
       cardBlurb: "Εισπράξεις, εσωτερικές εταιρικές διαφορές και προστασία από αθέμιτο ανταγωνισμό.",
       cardBlurbEn: "Debt recovery, internal corporate disputes and protection against unfair competition.",
+      image: "/images/practice/corporate-disputes.jpg",
       intro: [
         "Απευθύνεται σε επιχειρήσεις που χρειάζονται να εισπράξουν οφειλόμενα ποσά ή αντιμετωπίζουν εσωτερική εταιρική διαφορά — μεταξύ μετόχων/εταίρων ή σχετικά με τη διαχείριση — καθώς και σε όσους θίγονται από πρακτικές αθέμιτου ανταγωνισμού. Οι περισσότερες από αυτές τις υποθέσεις ακολουθούν δικαστική ή οιονεί δικαστική οδό.",
       ],
@@ -182,6 +185,7 @@ export const corporateCommercial: Pillar = {
         "Drafting open-ended and fixed-term employment contracts, probation clauses, non-compete and confidentiality clauses for executives.",
       cardBlurb: "Σύνταξη συμβάσεων εργασίας και προστατευτικών ρητρών για εργοδότες.",
       cardBlurbEn: "Drafting employment contracts and protective clauses for employers.",
+      image: "/images/practice/employment-contracts.jpg",
       intro: [
         "Απευθύνεται σε επιχειρήσεις που χρειάζονται σύνταξη ή αναθεώρηση συμβάσεων εργασίας και συνοδευτικών ρητρών, ώστε η σχέση εργασίας να είναι εξαρχής σαφής και νομικά ασφαλής.",
       ],

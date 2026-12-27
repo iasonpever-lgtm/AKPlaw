@@ -7,6 +7,7 @@ import CostCalculator from "@/components/CostCalculator";
 import LegalGuide from "@/components/LegalGuide";
 import OfficeLocation from "@/components/OfficeLocation";
 import ChatWidget from "@/components/ChatWidget";
+import HowWeWork from "@/components/HowWeWork";
 
 export const metadata: Metadata = {
   title: "Επικοινωνία",
@@ -75,26 +76,7 @@ export default function ContactPage() {
             <p className="mt-3 text-sm text-ink-soft">Ελληνικά, Αγγλικά.</p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-bold text-ink">Πώς λειτουργεί η συνεργασία</h2>
-            <div className="mt-3 space-y-4 text-sm text-ink-soft">
-              <p>
-                Η πρώτη επαφή γίνεται συνήθως με μια αρχική συνάντηση — δια ζώσης ή εξ αποστάσεως, ανάλογα με την
-                προτίμησή σας — όπου συζητάμε το ζήτημά σας, σας εξηγώ τη διαδικασία που ακολουθεί η συγκεκριμένη
-                υπόθεση και ό,τι χρειάζεται να γνωρίζετε για τα επόμενα βήματα.
-              </p>
-              <p>
-                Καθ&rsquo; όλη τη διάρκεια μιας υπόθεσης, η επικοινωνία γίνεται με σαφήνεια ως προς την πορεία, τις
-                επιλογές που έχετε και τι αναμένεται να συμβεί στη συνέχεια. Στόχος είναι να αισθάνεστε
-                ενημερωμένοι για την υπόθεσή σας σε κάθε στάδιο, όχι μόνο στο τέλος της.
-              </p>
-              <p>
-                Ως διαπιστευμένη διαμεσολαβήτρια, όταν μια υπόθεση προσφέρεται για διαμεσολάβηση αντί για
-                δικαστική οδό, θα το συζητήσουμε ως εναλλακτική επιλογή — πάντα με δική σας απόφαση για το ποια
-                οδό θα ακολουθήσετε.
-              </p>
-            </div>
-          </section>
+          <HowWeWork locale="el" />
         </div>
       </div>
 
@@ -141,7 +123,18 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <dt className="font-semibold text-ink-soft">Διεύθυνση Γραφείου</dt>
-                  <dd>Αεροπόρων, Παλαιό Φάληρο, Αθήνα, Ελλάδα</dd>
+                  <dd>
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        "Aeroporon, Palaio Faliro, Athens, Greece"
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent hover:underline"
+                    >
+                      Αεροπόρων, Παλαιό Φάληρο, Αθήνα, Ελλάδα
+                    </a>
+                  </dd>
                 </div>
                 <div>
                   <dt className="font-semibold text-ink-soft">Ώρες Λειτουργίας</dt>

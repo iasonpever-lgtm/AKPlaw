@@ -7,6 +7,14 @@ type FooterProps = {
   insightsHref?: string;
 };
 
+// The footer address links through to Google Maps for the office's real
+// address (2026-12-27 request) — same query-string approach (no API key
+// needed) as components/OfficeLocation.tsx; kept in Latin transliteration
+// so it geocodes reliably regardless of page locale.
+const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  "Aeroporon, Palaio Faliro, Athens, Greece"
+)}`;
+
 // Three columns: Address + Contact + Social Media. The bar-registration
 // column was removed per the 2026-09 review round — the lawyer flagged
 // listing a registration number against Greek Lawyers' Code Art. 40
@@ -81,12 +89,14 @@ function TikTokIcon() {
   );
 }
 
-// Not yet connected — the user will supply real profile links in a later
-// step (2026-12-26). Each href is a placeholder "#" until then; the
-// `placeholder-flag` dashed-underline marker flags that visually, same as
-// the still-unconfirmed opening hours above.
+// Instagram connected 2026-12-27 (https://www.instagram.com/akp.law — the
+// user's real profile; the share link's `avpt` tracking param stripped,
+// trailing slash form used so it's stable regardless of query strings).
+// TikTok is still awaiting its real handle: href stays "#" and the
+// `placeholder-flag` dashed-underline marker keeps flagging that one, same
+// as the still-unconfirmed opening hours above.
 const SOCIAL_LINKS = [
-  { name: "Instagram", href: "#", icon: <InstagramIcon /> },
+  { name: "Instagram", href: "https://www.instagram.com/akp.law/", icon: <InstagramIcon /> },
   { name: "TikTok", href: "#", icon: <TikTokIcon /> },
 ] as const;
 
@@ -101,11 +111,13 @@ export default function Footer({ locale = "el", privacyHref = "/apporrito", home
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wide text-ink-soft">{t.addressTitle}</h2>
             <address className="mt-2 not-italic text-sm text-ink">
-              {t.address.map((line) => (
-                <span key={line} className="block w-fit">
-                  {line}
-                </span>
-              ))}
+              <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-accent hover:underline">
+                {t.address.map((line) => (
+                  <span key={line} className="block w-fit">
+                    {line}
+                  </span>
+                ))}
+              </a>
             </address>
           </div>
           <div>
@@ -123,17 +135,23 @@ export default function Footer({ locale = "el", privacyHref = "/apporrito", home
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wide text-ink-soft">{t.socialTitle}</h2>
             <div className="mt-2 flex gap-5">
-              {SOCIAL_LINKS.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  aria-label={s.name}
-                  className="placeholder-flag flex flex-col items-center gap-1.5 pb-0.5 text-xs text-ink-soft hover:text-accent"
-                >
-                  {s.icon}
-                  {s.name}
-                </a>
-              ))}
+              {SOCIAL_LINKS.map((s) => {
+                const connected = s.href !== "#";
+                return (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    aria-label={s.name}
+                    {...(connected ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className={`flex flex-col items-center gap-1.5 pb-0.5 text-xs text-ink-soft hover:text-accent ${
+                      connected ? "" : "placeholder-flag"
+                    }`}
+                  >
+                    {s.icon}
+                    {s.name}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

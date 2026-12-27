@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Container from "@/components/Container";
@@ -5,13 +6,14 @@ import { CardLink } from "@/components/Card";
 import CTASection from "@/components/CTASection";
 import { HeroQuickLink, CalculatorIcon, GuideIcon } from "@/components/HeroQuickLink";
 import ChatWidget from "@/components/ChatWidget";
+import MissionVisionCards from "@/components/MissionVisionCards";
 
 export const metadata: Metadata = {
   title: "Advocate · Mediator, Athens",
   description:
     "Legal services in Athens for private-law matters: family and inheritance law, real estate law, corporate and commercial matters, immigration law. Mediation in civil and commercial disputes.",
   openGraph: {
-    title: "AKP law firm — Advocate · Mediator, Athens",
+    title: "AKP Law Office — Advocate · Mediator, Athens",
     description:
       "Legal services in Athens for private-law matters, with particular focus on family and inheritance law, real estate law, corporate and commercial matters, and immigration law.",
   },
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
 const PRACTICE_CARDS = [
   {
     number: "01",
-    title: "Civil",
+    title: "Civil Law",
     blurb: "Divorce, maintenance, child custody and inheritance matters",
     href: "/en/family-inheritance-law",
     image: "/images/practice/civil.jpg" as string | undefined,
@@ -64,9 +66,9 @@ const MEDIATION_POINTS = [
 const ABOUT_PARAGRAPHS = [
   "I am a lawyer, a graduate of the Law School of the National and Kapodistrian University of Athens, a member of the Athens Bar Association and an accredited mediator of the Ministry of Justice.",
   "I take on private-law matters, with particular focus on family and inheritance law, real estate law, corporate and commercial matters, and immigration law. Alongside this, I provide mediation services in civil and commercial disputes.",
-  "My choice to practise law comes from a deep and long-standing sense of justice. From an early age I found it hard to accept injustice and felt the need to stand up for those who need support. Today, my legal knowledge is the means by which I can meaningfully protect the rights and interests of every person who entrusts their case to me.",
-  "For me, every case is distinct, just as the person behind it is distinct. My aim is to build a relationship of trust from the very first contact, even when someone approaches me only for an initial legal opinion. I listen carefully, examine the particular circumstances, and seek to offer responsible, honest and practical guidance.",
-  "I consider it equally important that the client understands not only what we are doing, but also why we are doing it. For this reason, I explain the process, the available options, the potential difficulties, and what can realistically be expected at each stage, in a clear and comprehensible way. Legal support, for me, is not limited to handling a case; it means standing beside the person who trusts me and being their shield against injustice.",
+  "My choice to practise law comes from a deep and long-standing sense of justice. From an early age I found it hard to accept injustice, and felt the need to stand by whoever is on the weaker side of a dispute. For me, that feeling is not simply a professional obligation — it is the starting point of every decision, from which cases I take on to how I handle them.",
+  "Every case a client entrusts to me becomes my own problem. I don't manage it from a distance, or treat it as just one more file among many. Behind every case is a person going through a difficult moment, and that shapes how I listen, how I advise, and how I stand beside them throughout the process — even when someone comes to me only for an initial legal opinion.",
+  "I speak clearly and in plain language: a client always knows where their case stands and what they can realistically expect, even when the answer isn't the one they were hoping for. I explain the process, the options available, and the possible difficulties at each stage, because for me legal support isn't limited to handling a case — it means standing beside the person who trusts me, and being their shield against injustice.",
 ];
 
 export default function HomePageEn() {
@@ -204,7 +206,16 @@ export default function HomePageEn() {
       <section className="py-16 sm:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:items-start">
-            <div className="mx-auto aspect-square w-48 rounded-full bg-bg-alt sm:w-64 lg:mx-0" aria-hidden="true" />
+            <div className="relative mx-auto aspect-square w-48 shrink-0 overflow-hidden rounded-full ring-4 ring-accent-soft ring-offset-4 ring-offset-bg sm:w-64 lg:mx-0 lg:w-full lg:max-w-sm">
+              <Image
+                src="/images/about/portrait.jpg"
+                alt="Advocate · Mediator, AKP Law Office"
+                fill
+                sizes="(min-width: 1024px) 33vw, 192px"
+                className="object-cover"
+                priority
+              />
+            </div>
             <div>
               <p className="text-sm font-bold uppercase tracking-wide text-accent">About Me</p>
               <h2 className="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">My approach</h2>
@@ -214,6 +225,9 @@ export default function HomePageEn() {
                 ))}
               </div>
             </div>
+          </div>
+          <div className="mt-14">
+            <MissionVisionCards locale="en" />
           </div>
         </Container>
       </section>

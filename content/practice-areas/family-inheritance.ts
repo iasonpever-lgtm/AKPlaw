@@ -9,22 +9,22 @@ import type { Pillar } from "../types";
 export const familyInheritance: Pillar = {
   slug: "oikogeneiako-klironomiko-dikaio",
   slugEn: "family-inheritance-law",
-  title: "Οικογενειακό & Κληρονομικό Δίκαιο",
-  titleEn: "Family & Inheritance Law",
-  seoTitle: "Οικογενειακό & Κληρονομικό Δίκαιο | Δικηγόρος Αθήνα",
-  seoTitleEn: "Family & Inheritance Law | Athens Lawyer",
+  title: "Αστικό Δίκαιο",
+  titleEn: "Civil Law",
+  seoTitle: "Αστικό Δίκαιο | Δικηγόρος Αθήνα",
+  seoTitleEn: "Civil Law | Athens Lawyer",
   metaDescription:
     "Διαζύγιο, διατροφή, επιμέλεια και επικοινωνία τέκνων, περιουσιακές σχέσεις συζύγων, κληρονομικές υποθέσεις, διαθήκες και αποδοχή κληρονομίας.",
   metaDescriptionEn:
     "Divorce, maintenance, child custody and contact, marital property relations, inheritance matters, wills and acceptance of inheritance.",
-  tagline: "Οικογένεια, τέκνα, περιουσιακές σχέσεις και κληρονομική διαδοχή",
-  taglineEn: "Family, children, property relations and succession",
+  tagline: "Υποθέσεις αστικού δικαίου: οικογένεια, περιουσιακές σχέσεις και κληρονομική διαδοχή",
+  taglineEn: "Civil-law matters: family, property relations and succession",
   intro: [
-    "Ο τομέας του Οικογενειακού και Κληρονομικού Δικαίου καλύπτει ζητήματα που αφορούν τον γάμο και το σύμφωνο συμβίωσης, τις σχέσεις γονέων και τέκνων, τις περιουσιακές σχέσεις των συζύγων και την κληρονομική διαδοχή. Πρόκειται για θέματα που αγγίζουν προσωπικές και οικογενειακές αποφάσεις, γι' αυτό η προσέγγιση ξεκινά πάντα από την κατανόηση της συγκεκριμένης κατάστασης του κάθε ανθρώπου.",
+    "Το Αστικό Δίκαιο καλύπτει ζητήματα που αφορούν τον γάμο και το σύμφωνο συμβίωσης, τις σχέσεις γονέων και τέκνων, τις περιουσιακές σχέσεις των συζύγων και την κληρονομική διαδοχή. Πρόκειται για θέματα που αγγίζουν προσωπικές και οικογενειακές αποφάσεις, γι' αυτό η προσέγγιση ξεκινά πάντα από την κατανόηση της συγκεκριμένης κατάστασης του κάθε ανθρώπου.",
     "Οι παρακάτω ενότητες οργανώνουν τις επιμέρους υπηρεσίες ανά αντικείμενο. Σε κάθε σελίδα επισημαίνεται αν η υπόθεση συνήθως λύνεται με συμφωνία, με εξώδικη διαδικασία ή αν απαιτεί προσφυγή στο δικαστήριο — ώστε από την πρώτη επαφή να έχετε μια ρεαλιστική εικόνα του τι να περιμένετε.",
   ],
   introEn: [
-    "The Family and Inheritance Law area covers matters relating to marriage and cohabitation agreements, parent-child relationships, the property relations of spouses, and succession. These are matters that touch on personal and family decisions, so the approach always starts with understanding each person's specific situation.",
+    "Civil Law covers matters relating to marriage and cohabitation agreements, parent-child relationships, the property relations of spouses, and succession. These are matters that touch on personal and family decisions, so the approach always starts with understanding each person's specific situation.",
     "The sections below organise the individual services by subject. Every page notes whether a matter is typically resolved by agreement, through an out-of-court process, or requires recourse to court — so that from the first contact you have a realistic picture of what to expect.",
   ],
   subPages: [
@@ -41,6 +41,7 @@ export const familyInheritance: Pillar = {
         "Consensual divorce via gov.gr or notarially, contested divorce for irretrievable breakdown, annulment or declaration of non-existence of marriage, dissolution of a cohabitation agreement.",
       cardBlurb: "Λύση γάμου με συναίνεση ή κατ' αντιδικία, και λύση συμφώνου συμβίωσης.",
       cardBlurbEn: "Ending a marriage by agreement or through the courts, and dissolving a cohabitation agreement.",
+      image: "/images/practice/divorce-separation.jpg",
       intro: [
         "Η σελίδα αυτή απευθύνεται σε όσους προχωρούν στη λύση ενός γάμου ή συμφώνου συμβίωσης. Όταν και οι δύο πλευρές συμφωνούν, η οδός του συναινετικού διαζυγίου είναι συνήθως η πιο σύντομη· όταν δεν υπάρχει συναίνεση, η λύση δίνεται με αγωγή στο αρμόδιο δικαστήριο.",
       ],
@@ -93,6 +94,7 @@ export const familyInheritance: Pillar = {
         "Child and spousal maintenance during separation and after divorce — drafting an agreement or bringing a maintenance action, depending on whether there is consent.",
       cardBlurb: "Διατροφή τέκνου και συζύγου, με συμφωνία ή δικαστικά.",
       cardBlurbEn: "Child and spousal maintenance, by agreement or through the courts.",
+      image: "/images/practice/maintenance.jpg",
       intro: [
         "Η διατροφή μπορεί να ρυθμιστεί με συμφωνία των μερών ή, όταν δεν υπάρχει συναίνεση, με αγωγή. Το ύψος της συνδέεται με τις ανάγκες του δικαιούχου και την οικονομική δυνατότητα του υπόχρεου, και μπορεί να αναπροσαρμοστεί όταν αλλάξουν οι συνθήκες.",
       ],
@@ -134,6 +136,7 @@ export const familyInheritance: Pillar = {
         "Regulating parental responsibility and custody, parent-child contact, judicial recognition of paternity, adoption of a minor, court authorisation to act on a minor's property.",
       cardBlurb: "Γονική μέριμνα, επιμέλεια, επικοινωνία και λοιπά ζητήματα που αφορούν τα τέκνα.",
       cardBlurbEn: "Parental responsibility, custody, contact and other matters concerning children.",
+      image: "/images/practice/custody-contact.jpg",
       intro: [
         "Αρκετά από τα ζητήματα που αφορούν τα τέκνα μπορούν να ρυθμιστούν με έγγραφη συμφωνία των γονέων. Όταν δεν υπάρχει συμφωνία, η ρύθμιση γίνεται δικαστικά, με γνώμονα πάντα το συμφέρον του τέκνου.",
       ],
@@ -180,6 +183,7 @@ export const familyInheritance: Pillar = {
         "Agreement on the matrimonial property regime and community of property, cohabitation-agreement property terms, action for participation in acquisitions during the marriage.",
       cardBlurb: "Ρύθμιση των περιουσιακών σχέσεων στον γάμο και το σύμφωνο συμβίωσης.",
       cardBlurbEn: "Regulating property relations within a marriage or cohabitation agreement.",
+      image: "/images/practice/marital-property.jpg",
       intro: [
         "Η σελίδα αυτή αφορά τη ρύθμιση των περιουσιακών σχέσεων μεταξύ συζύγων ή συμβιούντων — είτε εκ των προτέρων, με σύμφωνο, είτε κατά τη λύση της σχέσης, με αξίωση συμμετοχής στα αποκτήματα.",
       ],
@@ -221,6 +225,7 @@ export const familyInheritance: Pillar = {
         "Forced-share claims, annulment of a will, challenge to disinheritance, publication of a will, partition among co-heirs, acceptance under benefit of inventory, renunciation.",
       cardBlurb: "Διαφορές μεταξύ κληρονόμων και δικαστικές κληρονομικές υποθέσεις.",
       cardBlurbEn: "Disputes among heirs and contentious succession matters.",
+      image: "/images/practice/inheritance-matters.jpg",
       intro: [
         "Αυτή η ενότητα απευθύνεται σε όσους καλούνται να διαχειριστούν μια κληρονομιά από κοινού με άλλους ή να διεκδικήσουν ό,τι τους αναλογεί. Οι διαφορές μεταξύ κληρονόμων — για το κύρος διαθήκης, τη νόμιμη μοίρα ή τη διανομή της περιουσίας — συνήθως καταλήγουν στο δικαστήριο.",
       ],
@@ -272,6 +277,7 @@ export const familyInheritance: Pillar = {
         "Drafting a holographic, public or secret will, succession planning through lifetime gifts and parental provisions, notarial acceptance of inheritance and registration, filing the inheritance tax return.",
       cardBlurb: "Σύνταξη διαθήκης, σχεδιασμός διαδοχής και ολοκλήρωση της αποδοχής κληρονομιάς.",
       cardBlurbEn: "Drafting a will, succession planning, and completing the acceptance of an inheritance.",
+      image: "/images/practice/wills-acceptance.jpg",
       intro: [
         "Αυτή η σελίδα αφορά όσους σχεδιάζουν εκ των προτέρων τη διαδοχή της περιουσίας τους, καθώς και όσους καλούνται να ολοκληρώσουν τη διαδικασία αποδοχής μιας κληρονομιάς. Πρόκειται κατά κύριο λόγο για συμβουλευτική και συμβολαιογραφική εργασία.",
       ],
